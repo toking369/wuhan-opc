@@ -1,0 +1,2150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#070D1A">
+<title>AI短视频爆款实战10步法 · 铭咖AI商学院</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg0:#070D1A; --bg1:#0C1526; --bg2:#111F38; --bg3:#16264333;
+  --line:rgba(96,164,224,.16); --line2:rgba(96,164,224,.32);
+  --cyan:#35C3F0; --cyan2:#7FE0FF; --cyandim:rgba(53,195,240,.12);
+  --gold:#F2B33D; --golddim:rgba(242,179,61,.12);
+  --red:#F06A5D; --green:#4ADE9E;
+  --ink:#EAF2FB; --mut:#8FA6C4; --mut2:#5F7696;
+  --fen:'Rajdhani','Arial Narrow',sans-serif;
+  --fcn:'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:var(--bg0);font-family:var(--fcn);color:var(--ink);-webkit-font-smoothing:antialiased}
+::selection{background:rgba(53,195,240,.35)}
+
+/* ---------- stage & scaling ---------- */
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#deck{position:relative;width:1280px;height:720px;flex:none;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.slide{position:absolute;inset:0;overflow:hidden;background:
+  radial-gradient(1100px 620px at 88% -12%, rgba(53,195,240,.10), transparent 60%),
+  radial-gradient(900px 700px at -8% 112%, rgba(64,96,190,.14), transparent 55%),
+  linear-gradient(158deg,#0D1729 0%, #0A1220 52%, #0B1526 100%);
+  padding:56px 64px 66px;display:none}
+.slide.active{display:block}
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:
+  linear-gradient(rgba(120,170,230,.045) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(120,170,230,.045) 1px,transparent 1px);
+  background-size:56px 56px}
+.slide::after{content:"";position:absolute;left:64px;right:64px;top:0;height:2px;
+  background:linear-gradient(90deg,var(--cyan),rgba(53,195,240,0) 65%);opacity:.55}
+.corner{position:absolute;width:26px;height:26px;border:2px solid rgba(53,195,240,.4);pointer-events:none}
+.corner.tl{top:14px;left:14px;border-right:0;border-bottom:0}
+.corner.br{bottom:14px;right:14px;border-left:0;border-top:0}
+
+/* ---------- entrance animation ---------- */
+[data-a]{opacity:0;transform:translateY(20px)}
+.slide.active [data-a]{animation:rise .62s cubic-bezier(.22,.9,.3,1) forwards;animation-delay:calc(var(--i,0)*80ms + 120ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+.slide.active .ghost{animation:ghostin .9s ease forwards}
+@keyframes ghostin{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+
+/* ---------- header ---------- */
+.kick{font-family:var(--fen);font-weight:600;letter-spacing:.34em;font-size:14px;color:var(--cyan);text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.kick::before{content:"";width:34px;height:2px;background:var(--cyan);flex:none}
+h2.tt{font-size:40px;font-weight:900;letter-spacing:.02em;line-height:1.25;margin-top:10px}
+h2.tt em{font-style:normal;color:var(--cyan2)}
+.sub{color:var(--mut);font-size:16px;line-height:1.8;margin-top:8px;max-width:980px}
+.head{position:relative;z-index:2}
+.ghost{position:absolute;right:34px;top:26px;font-family:var(--fen);font-weight:700;font-size:118px;line-height:1;
+  color:transparent;-webkit-text-stroke:1.5px rgba(96,164,224,.20);letter-spacing:.04em;pointer-events:none;user-select:none;opacity:0;z-index:1}
+
+/* ---------- body area ---------- */
+.body{position:relative;z-index:2;margin-top:26px;height:calc(100% - 190px)}
+.body.tight{margin-top:18px;height:calc(100% - 170px)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}
+.g5{grid-template-columns:repeat(5,1fr)}.g6{grid-template-columns:repeat(6,1fr)}
+.g21{grid-template-columns:1.35fr 1fr}.g12{grid-template-columns:1fr 1.35fr}
+
+/* ---------- cards ---------- */
+.card{position:relative;background:linear-gradient(165deg,rgba(23,40,68,.72),rgba(13,23,41,.85));
+  border:1px solid var(--line);border-radius:10px;padding:20px 22px;overflow:hidden;
+  transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.card:hover{transform:translateY(-4px);border-color:rgba(53,195,240,.5);box-shadow:0 14px 34px rgba(2,10,24,.55),0 0 0 1px rgba(53,195,240,.18) inset}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--cyan),rgba(53,195,240,.05))}
+.card.gold::before{background:linear-gradient(180deg,var(--gold),rgba(242,179,61,.05))}
+.card.red::before{background:linear-gradient(180deg,var(--red),rgba(240,106,93,.05))}
+.card.grn::before{background:linear-gradient(180deg,var(--green),rgba(74,222,158,.05))}
+.card h3{font-size:19px;font-weight:700;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.card p{color:var(--mut);font-size:14px;line-height:1.85;margin-top:8px}
+.card p b{color:var(--ink);font-weight:600}
+.card p i{font-style:normal;color:var(--cyan2)}
+.card ul{list-style:none;margin-top:8px}
+.card li{color:var(--mut);font-size:13.5px;line-height:1.8;padding-left:16px;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;background:var(--cyan);transform:rotate(45deg);opacity:.8}
+.card li b{color:var(--ink);font-weight:600}
+.num{font-family:var(--fen);font-weight:700;font-size:30px;color:var(--gold);line-height:1;flex:none}
+.num.cy{color:var(--cyan)}
+.tag{display:inline-block;font-family:var(--fen);font-weight:600;font-size:12px;letter-spacing:.22em;color:var(--cyan);
+  border:1px solid rgba(53,195,240,.4);padding:3px 10px 2px;border-radius:3px;text-transform:uppercase}
+.tag.gd{color:var(--gold);border-color:rgba(242,179,61,.45)}
+.tag.rd{color:var(--red);border-color:rgba(240,106,93,.45)}
+.tag.gn{color:var(--green);border-color:rgba(74,222,158,.45)}
+
+/* ---------- special blocks ---------- */
+.quote{border-left:3px solid var(--gold);background:linear-gradient(90deg,rgba(242,179,61,.10),transparent 70%);
+  padding:14px 20px;border-radius:0 8px 8px 0;color:var(--ink);font-size:16.5px;line-height:1.8}
+.quote b{color:var(--gold)}
+.formula{background:linear-gradient(165deg,rgba(53,195,240,.12),rgba(13,23,41,.9));border:1px solid rgba(53,195,240,.42);
+  border-radius:12px;padding:22px 26px;text-align:center;position:relative;overflow:hidden}
+.formula::after{content:"";position:absolute;inset:0;background:radial-gradient(400px 120px at 50% 0,rgba(53,195,240,.16),transparent);pointer-events:none}
+.formula .fx{font-size:26px;font-weight:900;letter-spacing:.04em;line-height:1.6}
+.formula .fx i{font-style:normal;color:var(--cyan2);border-bottom:2px dashed rgba(53,195,240,.6);padding:0 6px}
+.formula .fx em{font-style:normal;color:var(--gold)}
+.flow{display:flex;align-items:stretch;gap:0}
+.flow .fstep{flex:1;background:linear-gradient(165deg,rgba(23,40,68,.75),rgba(13,23,41,.9));border:1px solid var(--line);
+  border-radius:10px;padding:16px 16px;position:relative;transition:transform .25s,border-color .25s}
+.flow .fstep:hover{transform:translateY(-4px);border-color:rgba(53,195,240,.5)}
+.flow .farr{flex:none;width:34px;display:flex;align-items:center;justify-content:center;color:var(--cyan);font-size:20px;font-family:var(--fen)}
+.fstep .n{font-family:var(--fen);font-weight:700;font-size:15px;color:var(--cyan);letter-spacing:.14em}
+.fstep h4{font-size:16.5px;font-weight:700;margin-top:5px}
+.fstep p{color:var(--mut);font-size:12.5px;line-height:1.7;margin-top:6px}
+.vs{display:grid;grid-template-columns:1fr 54px 1fr;gap:0;align-items:stretch}
+.vs .mid{display:flex;align-items:center;justify-content:center;font-family:var(--fen);font-weight:700;font-size:20px;color:var(--gold)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{font-family:var(--fen);font-weight:600;letter-spacing:.1em;text-align:left;color:var(--cyan);font-size:13px;
+  padding:10px 14px;border-bottom:2px solid rgba(53,195,240,.4);background:rgba(53,195,240,.06)}
+.tbl td{padding:10px 14px;border-bottom:1px solid var(--line);color:var(--mut);line-height:1.6;vertical-align:top}
+.tbl td b{color:var(--ink)}
+.tbl tr:hover td{background:rgba(53,195,240,.05)}
+.tbl td:first-child{color:var(--ink);font-weight:600}
+.pill{display:inline-block;background:var(--cyandim);border:1px solid rgba(53,195,240,.35);color:var(--cyan2);
+  font-size:12.5px;padding:3px 12px;border-radius:20px;margin:2px 4px 2px 0}
+.pill.gd{background:var(--golddim);border-color:rgba(242,179,61,.4);color:var(--gold)}
+.bigstat{font-family:var(--fen);font-weight:700;font-size:44px;color:var(--cyan);line-height:1}
+.divider-v{width:1px;background:linear-gradient(180deg,transparent,var(--line2),transparent)}
+
+/* ---------- footer / chrome ---------- */
+.sfoot{position:absolute;left:64px;right:64px;bottom:20px;display:flex;justify-content:space-between;align-items:center;
+  font-size:12px;color:var(--mut2);letter-spacing:.08em;z-index:3}
+.sfoot .brand{display:flex;align-items:center;gap:8px}
+.sfoot .brand::before{content:"";width:8px;height:8px;background:var(--cyan);transform:rotate(45deg)}
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--cyan2));width:0;z-index:60;transition:width .35s ease;box-shadow:0 0 12px rgba(53,195,240,.8)}
+#hud{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;align-items:center;z-index:60}#hud button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:rgba(12,21,38,.85);
+  color:var(--ink);font-size:17px;cursor:pointer;transition:.25s;font-family:var(--fen);backdrop-filter:blur(6px)}
+#hud button:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 16px rgba(53,195,240,.35);transform:translateY(-2px)}
+#counter{position:fixed;left:22px;bottom:24px;font-family:var(--fen);font-weight:600;font-size:14px;letter-spacing:.2em;color:var(--mut);z-index:60}
+#counter b{color:var(--cyan);font-size:20px}
+#chapterTag{position:fixed;left:22px;top:18px;font-size:12px;letter-spacing:.24em;color:var(--mut2);z-index:60;font-family:var(--fen)}
+
+/* ---------- cover ---------- */
+.cover{display:flex;flex-direction:column;justify-content:center;height:100%;position:relative;z-index:2}
+.cover .orbit{position:absolute;right:-140px;top:50%;transform:translateY(-50%);width:640px;height:640px;pointer-events:none}
+.cover .orbit .ring{position:absolute;inset:0;border:1px solid rgba(53,195,240,.22);border-radius:50%;animation:spin 40s linear infinite}
+.cover .orbit .ring::before{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+.cover .orbit .r2{inset:70px;animation-duration:28s;animation-direction:reverse;border-style:dashed}
+.cover .orbit .r3{inset:150px;animation-duration:20s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cover h1{font-size:76px;font-weight:900;letter-spacing:.03em;line-height:1.18}
+.cover h1 .hl{color:var(--cyan2);position:relative}
+.cover .en{font-family:var(--fen);font-weight:600;letter-spacing:.5em;color:var(--cyan);font-size:17px;margin-bottom:16px}
+.cover .meta{display:flex;gap:34px;margin-top:36px;color:var(--mut);font-size:15px}
+.cover .meta b{color:var(--ink);font-weight:600}
+.cover .meta .mi{display:flex;flex-direction:column;gap:4px}
+.cover .meta .mi span{font-size:11.5px;letter-spacing:.26em;color:var(--mut2);font-family:var(--fen)}
+
+/* ---------- divider slides ---------- */
+.divslide{display:flex;flex-direction:column;justify-content:center;height:100%;position:relative;z-index:2}
+.divslide .pnum{font-family:var(--fen);font-weight:700;font-size:190px;line-height:.9;color:transparent;
+  -webkit-text-stroke:2px rgba(53,195,240,.35);position:absolute;right:60px;top:60px}
+.divslide .pen{font-family:var(--fen);font-weight:600;letter-spacing:.42em;color:var(--cyan);font-size:16px;text-transform:uppercase}
+.divslide h1{font-size:62px;font-weight:900;margin-top:14px;letter-spacing:.04em}
+.divslide .dsub{color:var(--mut);font-size:17px;margin-top:14px;max-width:760px;line-height:1.9}
+.divslide .steps{display:flex;gap:14px;margin-top:40px;flex-wrap:wrap}
+.divslide .steps .sp{border:1px solid var(--line2);border-radius:8px;padding:12px 18px;background:rgba(13,23,41,.7);transition:.25s}
+.divslide .steps .sp:hover{border-color:var(--cyan);transform:translateY(-3px)}
+.divslide .steps .sp b{font-family:var(--fen);color:var(--gold);font-size:14px;letter-spacing:.12em;display:block}
+.divslide .steps .sp span{font-size:14.5px;font-weight:600}
+
+/* ---------- toc drawer / overview ---------- */
+#toc{position:fixed;top:0;right:-380px;width:360px;height:100%;background:rgba(9,16,30,.97);border-left:1px solid var(--line2);
+  z-index:80;transition:right .35s cubic-bezier(.22,.9,.3,1);padding:26px 24px;overflow-y:auto;backdrop-filter:blur(10px)}
+#toc.open{right:0}
+#toc h3{font-family:var(--fen);letter-spacing:.3em;color:var(--cyan);font-size:14px;margin-bottom:18px}
+#toc .ti{display:block;width:100%;text-align:left;background:none;border:none;border-left:2px solid var(--line);
+  color:var(--mut);font-size:14px;padding:9px 14px;cursor:pointer;transition:.2s;font-family:var(--fcn);margin-bottom:2px}
+#toc .ti:hover{color:var(--ink);border-left-color:var(--cyan);background:rgba(53,195,240,.07);transform:translateX(4px)}
+#toc .ti.cur{color:var(--cyan2);border-left-color:var(--cyan);background:rgba(53,195,240,.1)}
+#toc .ti b{font-family:var(--fen);color:var(--gold);margin-right:8px;font-weight:600}
+#ov{position:fixed;inset:0;background:rgba(5,10,20,.96);z-index:90;display:none;overflow-y:auto;padding:40px 5vw;backdrop-filter:blur(8px)}
+#ov.open{display:block}
+#ov h3{font-family:var(--fen);letter-spacing:.3em;color:var(--cyan);font-size:15px;margin-bottom:22px}
+#ov .og{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+#ov .oc{background:rgba(17,31,56,.8);border:1px solid var(--line);border-radius:8px;padding:12px 14px;cursor:pointer;transition:.2s;text-align:left;color:var(--mut);font-size:12.5px;line-height:1.5}
+#ov .oc:hover{border-color:var(--cyan);color:var(--ink);transform:translateY(-3px)}
+#ov .oc b{font-family:var(--fen);color:var(--gold);display:block;font-size:13px;letter-spacing:.1em;margin-bottom:4px}
+#ov .oc.cur{border-color:var(--cyan);box-shadow:0 0 0 1px rgba(53,195,240,.3)}
+#hint{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);font-size:11.5px;color:var(--mut2);letter-spacing:.14em;z-index:55;font-family:var(--fen)}
+@media (max-width:900px){
+  html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  #stage{position:static;display:block;min-height:100vh;padding:0;align-items:stretch;justify-content:flex-start}
+  #deck{position:relative;width:100%;max-width:720px;margin:0 auto;height:auto;transform:none!important;transform-origin:center top;box-shadow:none}
+  .slide{
+    position:relative!important;inset:auto!important;
+    display:block!important;visibility:visible!important;
+    width:auto;height:auto;min-height:auto;
+    padding:22px 18px 56px;margin:14px 12px;
+  }
+  /* disable entrance animation on mobile */
+  [data-a]{opacity:1!important;transform:none!important;animation:none!important}
+  .slide{
+    border-radius:14px;border:1px solid var(--line);
+    box-shadow:0 8px 28px rgba(0,0,0,.45);
+    background:
+      radial-gradient(700px 360px at 88% -10%, rgba(53,195,240,.10), transparent 60%),
+      radial-gradient(560px 460px at -10% 110%, rgba(64,96,190,.14), transparent 55%),
+      linear-gradient(158deg,#0D1729 0%, #0A1220 52%, #0B1526 100%);
+  }
+  .slide::after{left:18px;right:18px}
+  .corner{display:none}
+  .ghost{display:none!important}
+  .cover .orbit{display:none}
+  .sfoot{position:relative;left:auto;right:auto;bottom:auto;margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;gap:10px;flex-wrap:wrap;justify-content:space-between}
+  .sfoot span:last-child{max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sfoot .brand::before{width:6px;height:6px}
+
+  /* header */
+  .kick{font-size:11px;letter-spacing:.24em;gap:8px}
+  .kick::before{width:22px;height:2px}
+  h2.tt{font-size:22px;line-height:1.3}
+  .sub{font-size:13px;line-height:1.7;margin-top:6px}
+
+  /* cover */
+  .cover h1{font-size:34px;line-height:1.22}
+  .cover .en{font-size:12px;letter-spacing:.32em;margin-bottom:10px}
+  .cover .meta{flex-direction:column;gap:10px;margin-top:18px;font-size:13px}
+  .cover .meta .mi span{font-size:10px}
+
+  /* divider */
+  .divslide .pnum{font-size:80px;right:12px;top:8px;-webkit-text-stroke:1px rgba(53,195,240,.35)}
+  .divslide h1{font-size:30px;line-height:1.2;margin-top:10px}
+  .divslide .pen{font-size:12px;letter-spacing:.3em}
+  .divslide .dsub{font-size:13px;line-height:1.7;margin-top:8px}
+  .divslide .steps{gap:8px;margin-top:18px}
+  .divslide .steps .sp{padding:10px 12px;font-size:12px}
+  .divslide .steps .sp span{font-size:12.5px}
+  .divslide .steps .sp b{font-size:11px}
+
+  /* body */
+  .body{margin-top:14px;height:auto;overflow:visible}
+  .body.tight{margin-top:12px;height:auto}
+
+  /* defensive overflow handling */
+  .slide > *{max-width:100%}
+  .slide *{min-width:0}
+  .head,.body,.sfoot{max-width:100%;overflow:hidden}
+  .sub,.quote,.card p,.card li,h2.tt,.divslide h1,.cover h1{overflow-wrap:anywhere;word-break:break-word}
+  .slide.active{box-shadow:0 8px 28px rgba(0,0,0,.45),0 0 0 1.5px rgba(53,195,240,.5);border-color:rgba(53,195,240,.4)}
+  /* grids single column */
+  .grid{gap:10px}
+  .grid.g2,.grid.g3,.grid.g4,.grid.g5,.grid.g6,.grid.g21,.grid.g12{grid-template-columns:1fr}
+
+  /* cards */
+  .card{padding:14px 14px}
+  .card h3{font-size:15px;gap:8px}
+  .card p{font-size:12.5px;line-height:1.7;margin-top:6px}
+  .card li{font-size:12px;line-height:1.7}
+  .num{font-size:22px}
+
+  /* tag / pill */
+  .tag{font-size:10.5px;letter-spacing:.16em;padding:2px 8px 1px}
+  .pill{font-size:11px;padding:2px 10px;margin:2px 3px 2px 0}
+
+  /* special blocks */
+  .quote{font-size:13.5px;line-height:1.7;padding:10px 14px}
+  .formula{padding:14px 14px;border-radius:10px}
+  .formula .fx{font-size:16px;line-height:1.5}
+  .formula .fx i{padding:0 4px}
+  .flow{flex-direction:column;gap:8px}
+  .flow .fstep{padding:12px}
+  .flow .farr{width:100%;height:24px;transform:rotate(90deg)}
+  .fstep h4{font-size:14px}
+  .fstep p{font-size:11.5px}
+  .fstep .n{font-size:12px}
+  .vs{grid-template-columns:1fr}
+  .vs .mid{padding:6px 0;transform:rotate(90deg)}
+  .tbl{font-size:11.5px;display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .tbl th,.tbl td{padding:8px 10px}
+  .tbl th{font-size:11px}
+  .bigstat{font-size:30px}
+  .divider-v{display:none}
+
+  /* HUD bottom bar */
+  #hud{position:fixed;right:10px;left:auto;top:50%;bottom:auto;transform:translateY(-50%);
+    background:rgba(8,15,28,.92);border:1px solid var(--line2);
+    border-radius:28px;padding:8px 6px;gap:6px;flex-direction:column;align-items:center;backdrop-filter:blur(10px);
+    box-shadow:0 8px 24px rgba(0,0,0,.5)}
+  #hud button{width:38px;height:38px;font-size:14px}
+  #counter{left:14px;bottom:62px;font-size:11px;letter-spacing:.16em;
+    background:rgba(8,15,28,.7);padding:4px 8px;border-radius:12px;backdrop-filter:blur(6px)}
+  #counter b{font-size:15px}
+  #chapterTag{top:8px;left:14px;font-size:10px;letter-spacing:.16em;
+    background:rgba(8,15,28,.7);padding:3px 8px;border-radius:10px;max-width:60vw;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;backdrop-filter:blur(6px)}
+  #progress{height:2px}
+
+  /* TOC & overview */
+  #toc{width:100%;right:-100%;padding:18px 16px}
+  #toc .ti{font-size:13px;padding:8px 12px}
+  #ov{padding:18px 14px}
+  #ov h3{font-size:12px;margin-bottom:14px}
+  #ov .og{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+  #ov .oc{padding:10px;font-size:11.5px}
+  #ov .oc b{font-size:11.5px}
+  #hint{display:none}
+
+  /* active highlight on mobile */
+  .slide.active{box-shadow:0 8px 28px rgba(0,0,0,.45),0 0 0 1.5px rgba(53,195,240,.5);border-color:rgba(53,195,240,.4)}
+
+  /* extra small phones */
+  @media (max-width:420px){
+    .slide{padding:18px 14px 50px;margin:10px 8px}
+    h2.tt{font-size:20px}
+    .cover h1{font-size:28px}
+    .divslide h1{font-size:26px}
+    .divslide .pnum{font-size:60px}
+    #hud button{width:34px;height:34px}
+    #counter{font-size:10px;bottom:58px}
+  }
+}
+
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="chapterTag"></div>
+<div id="stage"><div id="deck">
+
+<!-- ======================= 01 封面 ======================= -->
+<section class="slide" data-title="封面 · AI短视频爆款实战10步法" data-chapter="开场">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="cover">
+    <div class="orbit"><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div></div>
+    <div class="en" data-a style="--i:0">MINGKA AI BUSINESS SCHOOL · PROTOCOL</div>
+    <h1 data-a style="--i:1">AI短视频<span class="hl">爆款实战</span><br>10步法</h1>
+    <p class="sub" data-a style="--i:2" style="margin-top:20px;font-size:18px">用 AI 重塑内容生产与运营 —— 边学 · 边做 · 边发布，从 0 到 1 打造属于你的黄金账号</p>
+  </div>
+  <div class="sfoot"><span>AI短视频爆款实战10步法 · PROTOCOL</span></div>
+</section>
+
+<!-- ======================= 02 课程简介 ======================= -->
+<section class="slide" data-title="课程简介 · 边学边做边发布" data-chapter="开场">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">INTRO</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">COURSE INTRO</div>
+    <h2 class="tt" data-a style="--i:1">你将完成怎样的<em>蜕变</em>？</h2>
+    <p class="sub" data-a style="--i:2">这不是只听理论的课程，而是一套<b style="color:var(--gold)">边学、边做、边发布</b>的实战体系 —— 在真实市场环境中获得反馈，持续实战、深度复盘、动态优化。</p>
+  </div>
+  <div class="body">
+    <div class="grid g3" style="height:100%">
+      <div class="card" data-a style="--i:3"><h3><span class="num">01</span>边学</h3>
+        <p>系统掌握 <b>AI 内容创业趋势</b>与短视频制作方法，洞察行业底层逻辑，找到适合自己的赛道与差异化定位。</p>
+        <ul><li>AI 工具与短视频制作</li><li>全域获客方法论</li><li>个人学习路径与变现里程碑</li></ul></div>
+      <div class="card gold" data-a style="--i:4"><h3><span class="num">02</span>边做</h3>
+        <p>围绕<b>作品、账号与个人目标</b>进行深度实战，每一条内容都成为产品，每一次发布都是真实测试。</p>
+        <ul><li>账号冷启动与流量运营</li><li>数字人克隆与 AI 视频产出</li><li>老师一对一诊断账号</li></ul></div>
+      <div class="card" data-a style="--i:5"><h3><span class="num">03</span>边发布</h3>
+        <p>在真实市场环境中获得反馈，<b>内容矩阵化</b>放大，用数据驱动优化，实现内容质量螺旋上升。</p>
+        <ul><li>现场发布与爆发率优化</li><li>数据复盘与持续迭代</li><li>从"学会"直接跨越到"产出"</li></ul></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>课程简介</span></div>
+</section>
+
+<!-- ======================= 03 课程目录 ======================= -->
+<section class="slide" data-title="课程目录 CONTENTS" data-chapter="开场">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">CONTENTS</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">CONTENTS</div>
+    <h2 class="tt" data-a style="--i:1">课程<em>目录</em> · 循序渐进的完整闭环</h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g4" style="grid-template-rows:1fr 1fr;height:100%">
+      <div class="card" data-a style="--i:2"><h3><span class="num">01</span>认知篇</h3><p>为什么学：商业 AI 的核心逻辑与正确学习路径</p></div>
+      <div class="card" data-a style="--i:3"><h3><span class="num">02</span>战略篇</h3><p>PHASE 1 · 步骤 1-5：精准定位 / 优势挖掘 / 账号定位 / 账号搭建 / 深度对标</p></div>
+      <div class="card" data-a style="--i:4"><h3><span class="num">03</span>生产篇</h3><p>PHASE 2 · 步骤 6-8：文案改写 / 素材准备 / AI 视频制作</p></div>
+      <div class="card" data-a style="--i:5"><h3><span class="num">04</span>增长篇</h3><p>PHASE 3 · 步骤 9-10：全域发布 / 数据复盘与持续迭代</p></div>
+      <div class="card" data-a style="--i:6"><h3><span class="num">05</span>运营篇</h3><p>账号运营六章体系：打标签 / 起号 / 钩子 / 留人 / 养号 / 避坑</p></div>
+      <div class="card" data-a style="--i:7"><h3><span class="num">06</span>获客篇</h3><p>打粉引流逻辑：让对的人看见你、理解你、愿意行动</p></div>
+      <div class="card" data-a style="--i:8"><h3><span class="num">07</span>落地篇</h3><p>8 天课程 + 2 个月陪跑 · 双轨 OPC 商业模式</p></div>
+      <div class="card gold" data-a style="--i:9"><h3><span class="num">08</span>行动页</h3><p>行动从今天开始：完成第一条视频，跑通第一个闭环</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>课程目录</span></div>
+</section>
+
+<!-- ======================= 04 PART01 分隔页 ======================= -->
+<section class="slide" data-title="PART 01 认知篇" data-chapter="PART 01 · 认知篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="divslide">
+    <div class="pnum">01</div>
+    <div class="pen" data-a style="--i:0">PART 01 · MINDSET</div>
+    <h1 data-a style="--i:1">认知篇 · 为什么学</h1>
+    <p class="dsub" data-a style="--i:2">学习 AI，不只了解工具，更要把 AI 用到业务里。先建立正确认知，再进入实战。</p>
+    <div class="steps" data-a style="--i:3">
+      <div class="sp"><b>1.1</b><span>课程学习目标</span></div>
+      <div class="sp"><b>1.2</b><span>商业 AI 的核心</span></div>
+      <div class="sp"><b>1.3</b><span>两大学习方向</span></div>
+      <div class="sp"><b>1.4</b><span>结果导向与学习路径</span></div>
+      <div class="sp"><b>1.5</b><span>AI 轻创业</span></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>PART 01 · 认知篇</span></div>
+</section>
+
+<!-- ======================= 05 课程学习目标 ======================= -->
+<section class="slide" data-title="1.1 课程学习目标" data-chapter="PART 01 · 认知篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">GOAL</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">LEARNING GOALS</div>
+    <h2 class="tt" data-a style="--i:1">课程<em>学习目标</em></h2>
+    <p class="sub" data-a style="--i:2">学习 AI，不只是了解工具，更要<b style="color:var(--gold)">把 AI 用到业务里</b>。</p>
+  </div>
+  <div class="body">
+    <div class="grid g4" style="height:100%">
+      <div class="card" data-a style="--i:3"><h3><span class="num cy">01</span>掌握工具</h3><p>掌握<b>实用 AI 工具</b>与操作方法，从文案、图片到视频全链路可用。</p></div>
+      <div class="card" data-a style="--i:4"><h3><span class="num cy">02</span>提升效率</h3><p>提升<b>内容创作</b>与日常工作效率，实现单人内容工业化生产。</p></div>
+      <div class="card" data-a style="--i:5"><h3><span class="num cy">03</span>建立流程</h3><p>建立适合<b>自己行业</b>的获客流程，让内容生产有章可循。</p></div>
+      <div class="card gold" data-a style="--i:6"><h3><span class="num">04</span>拿到结果</h3><p>获取<b>精准客资</b>与客户询盘，让每一次产出都指向商业结果。</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>1.1 课程学习目标</span></div>
+</section>
+
+<!-- ======================= 06 商业AI的核心 ======================= -->
+<section class="slide" data-title="1.2 商业AI的核心" data-chapter="PART 01 · 认知篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">CORE</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">CORE OF BUSINESS AI</div>
+    <h2 class="tt" data-a style="--i:1">商业 AI 的<em>核心</em></h2>
+    <p class="sub" data-a style="--i:2">用 AI 在全域流量中<b style="color:var(--gold)">定位、获取并转化高价值客户</b>。</p>
+  </div>
+  <div class="body">
+    <div class="flow" data-a style="--i:3">
+      <div class="fstep"><div class="n">STEP A</div><h4>获得精准流量</h4><p>让对的人在全域流量中看见你。</p></div>
+      <div class="farr">▶</div>
+      <div class="fstep"><div class="n">STEP B</div><h4>产生客户询盘</h4><p>内容即解决方案，自然催生咨询。</p></div>
+      <div class="farr">▶</div>
+      <div class="fstep"><div class="n">STEP C</div><h4>帮助客户获客</h4><p>把能力产品化，赋能更多商家。</p></div>
+      <div class="farr">▶</div>
+      <div class="fstep"><div class="n">STEP D</div><h4>实现成交结果</h4><p>一切以成交为终点，闭环交付。</p></div>
+    </div>
+    <div class="quote" data-a style="--i:4" style="margin-top:26px">
+      唯一的衡量标准（METRIC）：<b>能不能产生价值。</b> 播放量只是过程指标，询盘与成交才是商业 AI 的记分牌。
+    </div>
+  </div>
+  <div class="sfoot"><span>1.2 商业AI的核心</span></div>
+</section>
+
+<!-- ======================= 07 两大学习方向 ======================= -->
+<section class="slide" data-title="1.3 学习AI的两大方向" data-chapter="PART 01 · 认知篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">2 PATHS</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">TWO DIRECTIONS</div>
+    <h2 class="tt" data-a style="--i:1">学习 AI 的<em>两大方向</em></h2>
+    <p class="sub" data-a style="--i:2">区分「AI 工具生产内容」与「AI 运营决定转化」—— 两者侧重不同，缺一不可。</p>
+  </div>
+  <div class="body">
+    <div class="grid g2" style="height:calc(100% - 60px)">
+      <div class="card" data-a style="--i:3"><h3><span class="tag">PRODUCTION</span>AI 工具</h3>
+        <p style="font-size:16px;color:var(--cyan2);font-weight:600">解决：怎么生产内容</p>
+        <ul><li>文案、图片、视频<b>全自动化</b>生成</li><li>极速提升内容产出效率</li><li>实现<b>单人内容工业化</b>生产</li></ul></div>
+      <div class="card gold" data-a style="--i:4"><h3><span class="tag gd">STRATEGY</span>AI 运营</h3>
+        <p style="font-size:16px;color:var(--gold);font-weight:600">解决：生产什么、给谁看、如何成交</p>
+        <ul><li>精准定位<b>目标受众与痛点</b></li><li>规划商业路径与闭环转化</li><li>决定<b>流量走向与最终收益</b></li></ul></div>
+    </div>
+    <div class="quote" data-a style="--i:5" style="margin-top:16px">工具决定你能跑多快，<b>运营决定你跑向哪里。</b> 两手都要抓，两手都要硬。</div>
+  </div>
+  <div class="sfoot"><span>1.3 两大学习方向</span></div>
+</section>
+
+<!-- ======================= 08 结果导向与学习路径 ======================= -->
+<section class="slide" data-title="1.4 结果导向与学习路径" data-chapter="PART 01 · 认知篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">RESULT</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">RESULT ORIENTED</div>
+    <h2 class="tt" data-a style="--i:1">一定要以<em>结果为导向</em></h2>
+  </div>
+  <div class="body">
+    <div class="grid g21">
+      <div>
+        <div class="quote" data-a style="--i:2">不要问：今天学什么软件？<br>而要问：<b>今天解决什么问题？</b></div>
+        <div class="grid g2" style="margin-top:16px">
+          <div class="card" data-a style="--i:3"><h3><span class="bigstat">200</span></h3><p>条短视频<br><b>内容产出</b></p></div>
+          <div class="card" data-a style="--i:4"><h3><span class="bigstat">300</span></h3><p>个询盘<br><b>获客转化</b></p></div>
+          <div class="card" data-a style="--i:5"><h3><span class="bigstat">10</span></h3><p>个账号<br><b>运营闭环跑通</b></p></div>
+          <div class="card gold" data-a style="--i:6"><h3><span class="bigstat" style="color:var(--gold)">∞</span></h3><p>获客引流的<br><b>底层逻辑</b></p></div>
+        </div>
+      </div>
+      <div class="card grn" data-a style="--i:7" style="display:flex;flex-direction:column;justify-content:center">
+        <h3><span class="tag gn">PATH</span>正确学习路径</h3>
+        <div style="margin-top:16px">
+          <div class="fstep" style="margin-bottom:10px"><div class="n">STAGE 01</div><h4>先完成一个案例</h4><p>模仿最小闭环，快速出结果。</p></div>
+          <div class="fstep" style="margin-bottom:10px"><div class="n">STAGE 02</div><h4>再跑通一个行业</h4><p>实战复盘，验证方法可迁移。</p></div>
+          <div class="fstep"><div class="n">STAGE 03</div><h4>最后形成一套系统</h4><p>复制学习，把经验沉淀为系统。</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>1.4 结果导向与学习路径</span></div>
+</section>
+
+<!-- ======================= 09 AI轻创业 ======================= -->
+<section class="slide" data-title="1.5 AI轻创业 · 一人内容团队" data-chapter="PART 01 · 认知篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">SOLO</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">AI LIGHT STARTUP</div>
+    <h2 class="tt" data-a style="--i:1">AI 轻创业：一个人，也能拥有<em>一支内容团队</em></h2>
+  </div>
+  <div class="body">
+    <div class="flow" data-a style="--i:2">
+      <div class="fstep"><div class="n">ROLE 01</div><h4>策划文案</h4><p>找选题、拆需求、写标题、写脚本。</p></div>
+      <div class="farr">▶</div>
+      <div class="fstep"><div class="n">ROLE 02</div><h4>制作</h4><p>图像、视频、数字人、配音一站式生成。</p></div>
+      <div class="farr">▶</div>
+      <div class="fstep"><div class="n">ROLE 03</div><h4>优化</h4><p>看数据、改内容、持续迭代。</p></div>
+    </div>
+    <div class="grid g2" style="margin-top:20px">
+      <div class="quote" data-a style="--i:3">你的角色，从「一个人做所有事」变成 <b>「一个人调度整套流程」</b>。</div>
+      <div class="quote" data-a style="--i:4" style="border-left-color:var(--cyan);background:linear-gradient(90deg,rgba(53,195,240,.10),transparent 70%)">
+        AI 不是来替代你，而是<b style="color:var(--cyan2)">放大你的能力</b>：你提供经验、判断与真实感，AI 提供速度、素材与执行力。真正有价值的不是"会不会点按钮"，而是能否把个人经验转化成持续输出的内容。</div>
+    </div>
+  </div>
+  <div class="sfoot"><span>1.5 AI轻创业</span></div>
+</section>
+
+<!-- ======================= 10 PART02 分隔页 ======================= -->
+<section class="slide" data-title="PART 02 战略篇 · PHASE 1" data-chapter="PART 02 · 战略篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="divslide">
+    <div class="pnum">02</div>
+    <div class="pen" data-a style="--i:0">PART 02 · PHASE 1 · TRAINING &amp; DESIGN</div>
+    <h1 data-a style="--i:1">战略篇 · 战略规划</h1>
+    <p class="dsub" data-a style="--i:2">10 步法的前 5 步，解决"方向"问题：先想清楚，再动手做。方向对了，努力才有复利。</p>
+    <div class="steps" data-a style="--i:3">
+      <div class="sp"><b>STEP 01</b><span>精准定位</span></div>
+      <div class="sp"><b>STEP 02</b><span>优势挖掘</span></div>
+      <div class="sp"><b>STEP 03</b><span>账号定位</span></div>
+      <div class="sp"><b>STEP 04</b><span>账号搭建</span></div>
+      <div class="sp"><b>STEP 05</b><span>深度对标</span></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>PART 02 · 战略篇</span></div>
+</section>
+
+<!-- ======================= 11 STEP1 六种目的 ======================= -->
+<section class="slide" data-title="STEP 1 精准定位 · 6种常见目的" data-chapter="PART 02 · 战略篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">STEP 01</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">STEP 01 · POSITIONING</div>
+    <h2 class="tt" data-a style="--i:1">个人做账号的 <em>6 种常见目的</em></h2>
+    <p class="sub" data-a style="--i:2">先想清楚"为什么做"，再决定"做什么内容"。</p>
+  </div>
+  <div class="body tight">
+    <div class="grid g3" style="grid-template-rows:1fr 1fr;height:100%">
+      <div class="card" data-a style="--i:3"><h3><span class="num cy">01</span>销售自己的产品</h3><p>展示产品功能与使用场景，引导互动电商或私域转化。</p></div>
+      <div class="card" data-a style="--i:4"><h3><span class="num cy">02</span>打造个人品牌</h3><p>建立专业影响力，沉淀长期个人品牌资产与权威形象。</p></div>
+      <div class="card" data-a style="--i:5"><h3><span class="num cy">03</span>销售自己的服务</h3><p>利用专业知识建立信任，为咨询、培训或定制化服务精准获客。</p></div>
+      <div class="card" data-a style="--i:6"><h3><span class="num cy">04</span>寻找合作伙伴</h3><p>展示项目价值与合作商机，吸引志同道合的代理、渠道与资源共同开拓市场。</p></div>
+      <div class="card" data-a style="--i:7"><h3><span class="num cy">05</span>实体店同城获客</h3><p>结合地理位置标签与本地化内容，吸引周边潜在客户到店体验。</p></div>
+      <div class="card gold" data-a style="--i:8"><h3><span class="num">06</span>为创业积累信任</h3><p>在正式项目启动前，通过内容运营预热人群，储备核心种子用户。</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>STEP 1 · 6种常见目的</span></div>
+</section>
+
+<!-- ======================= 12 STEP1 聚焦目标 ======================= -->
+<section class="slide" data-title="STEP 1 先确定一个主要目标" data-chapter="PART 02 · 战略篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">FOCUS</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">STEP 01 · FOCUS</div>
+    <h2 class="tt" data-a style="--i:1">正确定位：先确定<em>一个主要目标</em></h2>
+  </div>
+  <div class="body">
+    <div class="vs" style="height:calc(100% - 120px)">
+      <div class="card red" data-a style="--i:2" style="height:100%"><h3><span class="tag rd">模糊的目标</span></h3>
+        <p style="font-size:20px;color:var(--ink);font-weight:600;margin-top:14px">"我想通过短视频赚钱。"</p>
+        <ul style="margin-top:14px"><li>内容缺乏针对性</li><li>无法让用户感知到具体价值</li><li>人群泛化，转化极低</li></ul></div>
+      <div class="mid" data-a style="--i:3">VS</div>
+      <div class="card grn" data-a style="--i:4" style="height:100%"><h3><span class="tag gn">正确聚焦的目标</span></h3>
+        <p style="font-size:17px;color:var(--ink);font-weight:600;margin-top:14px">"我先通过短视频吸引<b style="color:var(--green)">武汉本地</b>需要改善<b style="color:var(--green)">肩颈问题</b>的上班族，<b style="color:var(--green)">到店体验</b>我的服务。"</p>
+        <ul style="margin-top:14px"><li><b>目标人群</b>：上班族</li><li><b>地域范围</b>：武汉本地</li><li><b>具体痛点</b>：肩颈问题</li><li><b>转化路径</b>：到店体验</li></ul></div>
+    </div>
+    <div class="quote" data-a style="--i:5" style="margin-top:18px">第一步小结 · 一次先做好一件事：<b>聚焦是成功的开始</b> —— 先服务一类主要人群，先解决一个主要问题。</div>
+  </div>
+  <div class="sfoot"><span>STEP 1 · 聚焦目标</span></div>
+</section>
+
+<!-- ======================= 13 STEP1 定位公式 ======================= -->
+<section class="slide" data-title="STEP 1 定位公式 · 人群参考" data-chapter="PART 02 · 战略篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">FORMULA</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">STEP 01 · FORMULA</div>
+    <h2 class="tt" data-a style="--i:1">定位公式 · <em>标准化填空模板</em></h2>
+  </div>
+  <div class="body">
+    <div class="formula" data-a style="--i:2">
+      <div class="fx">我想通过 <i>内容形式</i> 吸引 <i>目标人群</i> ，最终实现 <em>商业目标</em></div>
+      <p style="color:var(--mut);font-size:13.5px;margin-top:10px">TARGET AUDIENCE · CONTENT FORMAT · OBJECTIVE</p>
+    </div>
+    <div class="quote" data-a style="--i:3" style="margin-top:14px;font-size:15px">示例：我想通过<b>短视频分享家庭教育方法</b>，吸引<b>想教育好孩子的家长</b>，最终实现<b>课程咨询</b>。</div>
+    <table class="tbl" data-a style="--i:4" style="margin-top:16px">
+      <tr><th style="width:150px">人群</th><th>内容方向</th><th>变现路径</th></tr>
+      <tr><td>宝妈</td><td>分享家庭生活妙招</td><td>推荐家居产品</td></tr>
+      <tr><td>老师</td><td>分享学习方法与教学经验</td><td>售卖课程或咨询服务</td></tr>
+      <tr><td>实体店老板</td><td>拍探店内容，加入地域话题标签</td><td>吸引同城顾客到店</td></tr>
+      <tr><td>销售人员</td><td>分享行业干货知识，消除用户疑虑</td><td>获得精准业务咨询</td></tr>
+      <tr><td>自由职业者</td><td>展示作品与专业能力，建立信任背书</td><td>承接项目合作订单</td></tr>
+    </table>
+  </div>
+  <div class="sfoot"><span>STEP 1 · 定位公式</span></div>
+</section>
+
+<!-- ======================= 14 STEP2 优势挖掘总览 ======================= -->
+<section class="slide" data-title="STEP 2 优势挖掘 · 为什么选择你" data-chapter="PART 02 · 战略篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">STEP 02</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">STEP 02 · ADVANTAGE</div>
+    <h2 class="tt" data-a style="--i:1">优势挖掘：别人<em>为什么选择你</em>？</h2>
+    <p class="sub" data-a style="--i:2">同样的产品为什么买你的？同样的服务为什么找你咨询？同样的知识为什么愿意听你讲？</p>
+  </div>
+  <div class="body tight" style="display:flex;flex-direction:column;gap:14px">
+    <div class="grid g5" style="flex:1 1 0;min-height:0">
+      <div class="card" data-a style="--i:3"><h3><span class="num cy">1</span>身份</h3><p>你的身份就是一个内容视角，天然建立信任基础。</p></div>
+      <div class="card" data-a style="--i:4"><h3><span class="num cy">2</span>经历</h3><p>转行、带娃、失败教训，都是帮助他人的内容资产。</p></div>
+      <div class="card" data-a style="--i:5"><h3><span class="num cy">3</span>技能</h3><p>能解决一个具体问题的，就是可传播的技能。</p></div>
+      <div class="card" data-a style="--i:6"><h3><span class="num cy">4</span>资源</h3><p>人脉圈层与跨界连接，帮别人省寻找和选择成本。</p></div>
+      <div class="card" data-a style="--i:7"><h3><span class="num cy">5</span>产品</h3><p>从客户利益出发，把功能点转化为"解药"。</p></div>
+    </div>
+    <div class="grid g2">
+      <div class="card gold" data-a style="--i:8"><h3><span class="num">6</span>性格优势</h3><p>真诚、幽默、稳重、耐心、接地气 —— <b>让别人愿意听你说，也是竞争力。</b></p></div>
+      <div class="card gold" data-a style="--i:9"><h3><span class="num">7</span>成果优势</h3><p>从业年限、作品证书、服务人数、前后对比、客户反馈 —— <b>成果要真实、具体、可以证明。</b></p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>STEP 2 · 优势总览</span></div>
+</section>
+
+<!-- ======================= 15 STEP2 身份/经历/技能 ======================= -->
+<section class="slide" data-title="STEP 2 优势1-3 · 身份/经历/技能" data-chapter="PART 02 · 战略篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">ADV 1-3</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">STEP 02 · ADVANTAGE 1-3</div>
+    <h2 class="tt" data-a style="--i:1">优势 1-3：<em>身份 · 经历 · 技能</em></h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g3" style="height:100%">
+      <div class="card" data-a style="--i:2"><h3><span class="num cy">01</span>身份优势</h3>
+        <p><b>视角即内容</b>：身份是内容的过滤器，让信息具备独特的生命力；身份越真实，越容易吸引相似人群。</p>
+        <div style="margin-top:10px"><span class="pill">宝妈</span><span class="pill">实体店老板</span><span class="pill">退休人员</span><span class="pill">教师讲师</span><span class="pill">销售精英</span><span class="pill">自由职业</span></div>
+        <p style="margin-top:10px;font-size:12.5px"><i>案例</i>：60 岁退休教师教中老年人学 AI，用同龄人身份消除技术恐惧感，精准切入银发经济赛道。</p></div>
+      <div class="card" data-a style="--i:3"><h3><span class="num cy">02</span>经历优势</h3>
+        <p>讲述<b>转行、失败</b>等真实经历，如何转化为帮助他人的内容资产。</p>
+        <div style="margin-top:10px"><span class="pill">转行经历</span><span class="pill">带娃经历</span><span class="pill">失败教训</span><span class="pill">人生转折</span></div>
+        <p style="margin-top:12px;font-size:13px;color:var(--gold)"><b>你走过的弯路，可以帮助别人少走弯路。</b></p></div>
+      <div class="card" data-a style="--i:4"><h3><span class="num cy">03</span>技能优势</h3>
+        <div style="margin-top:6px"><span class="pill">销售</span><span class="pill">沟通</span><span class="pill">摄影</span><span class="pill">传播</span><span class="pill">维修</span></div>
+        <p style="margin-top:12px"><b>核心逻辑</b>：能够解决一个具体问题的，就是可传播的技能。</p>
+        <p style="margin-top:10px;font-size:13px;color:var(--cyan2)"><i>实用性是短视频第一生产力。</i></p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>STEP 2 · 优势1-3</span></div>
+</section>
+
+<!-- ======================= 16 STEP2 资源/产品 ======================= -->
+<section class="slide" data-title="STEP 2 优势4-5 · 资源/产品" data-chapter="PART 02 · 战略篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">ADV 4-5</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">STEP 02 · ADVANTAGE 4-5</div>
+    <h2 class="tt" data-a style="--i:1">优势 4-5：<em>资源 · 产品</em>（从客户利益出发）</h2>
+  </div>
+  <div class="body tight" style="display:flex;flex-direction:column;gap:14px">
+    <div class="grid g2" style="flex:1 1 0;min-height:0">
+      <div class="card" data-a style="--i:2"><h3><span class="num cy">04</span>资源优势</h3>
+        <ul style="margin-top:10px">
+          <li><b>核心人脉圈层</b>：你认识哪些人？行业专家、领域达人或有决策权的网络。</li>
+          <li><b>跨界连接能力</b>：你能连接哪些产品或服务？打破信息差，将优质资源与终端需求精准匹配。</li>
+          <li><b>产业深度渗透</b>：你熟悉哪些供应链、渠道或本地商家？源头价格优势、独家分销权或深厚的地域根基。</li>
+        </ul>
+        <p style="margin-top:12px;font-size:13px;color:var(--gold)"><b>帮别人节省寻找和选择成本，就是不可替代的资源价值。</b></p></div>
+      <div class="card gold" data-a style="--i:3"><h3><span class="num">05</span>产品优势</h3>
+        <ul style="margin-top:10px">
+          <li><b>功能与特点</b>：用直观的方式展示产品的基础性与技术。</li>
+          <li><b>痛点解决方案</b>：把功能点转化为客户的"解药"。</li>
+          <li><b>差异化维度</b>：对比材料、工艺、价格、场景，找出"别人没有，我有"。</li>
+          <li><b>情感与体验</b>：关注使用过程中的心理满足感与实际体验提升。</li>
+        </ul></div>
+    </div>
+    <div class="vs" style="grid-template-columns:1fr 40px 1fr">
+      <div class="card red" data-a style="--i:4" style="padding:14px 18px"><h3 style="font-size:15px"><span class="tag rd">自我表达 · 以自我为中心</span></h3><p style="font-size:13.5px">"我的产品很好，技术领先，材料高端。"</p></div>
+      <div class="mid">▶</div>
+      <div class="card grn" data-a style="--i:5" style="padding:14px 18px"><h3 style="font-size:15px"><span class="tag gn">价值表达 · 以用户为中心</span></h3><p style="font-size:13.5px">"这种材料能让您在夏天感到更凉爽，且<b style="color:var(--green)">节省 30% 的电费</b>。"</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>STEP 2 · 优势4-5</span></div>
+</section>
+
+<!-- ======================= 17 STEP2 价值表达+练习 ======================= -->
+<section class="slide" data-title="STEP 2 价值表达 · 现场练习 · 三个动作" data-chapter="PART 02 · 战略篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">PROOF</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">STEP 02 · VALUE PROOF</div>
+    <h2 class="tt" data-a style="--i:1">不要只说"我很专业" —— <em>把经验翻译成痛点解法</em></h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g21">
+      <div>
+        <div class="vs" style="grid-template-columns:1fr 40px 1fr">
+          <div class="card red" data-a style="--i:2" style="padding:14px 18px"><h3 style="font-size:15px"><span class="tag rd">普通表达</span></h3><p style="font-size:14px">"我很专业。"</p></div>
+          <div class="mid">▶</div>
+          <div class="card grn" data-a style="--i:3" style="padding:14px 18px"><h3 style="font-size:15px"><span class="tag gn">价值表达</span></h3><p style="font-size:13.5px">"我做了 10 年家装，今天告诉你装修合同里<b style="color:var(--green)">最容易多花钱的 3 个地方</b>。"</p></div>
+        </div>
+        <div class="quote" data-a style="--i:4" style="margin-top:14px;font-size:14.5px">核心逻辑：将"经验"转化为 <b>"用户痛点解决方案"</b>。</div>
+        <div class="card" data-a style="--i:5" style="margin-top:14px"><h3><span class="tag">PRACTICE</span>现场练习：写出你的 3 项优势</h3>
+          <p>① 我的身份优势是：＿＿＿＿ 我能帮助别人解决：＿＿＿＿<br>② 我的经历或技能优势是：＿＿＿＿<br>③ 我可以用什么画面或案例证明：＿＿＿＿（VISUAL PROOF）</p></div>
+      </div>
+      <div class="card gold" data-a style="--i:6" style="display:flex;flex-direction:column;justify-content:center">
+        <h3><span class="tag gd">NEXT</span>核心优势，最终落到三个动作</h3>
+        <div style="margin-top:16px">
+          <div class="fstep" style="margin-bottom:10px"><div class="n">ACTION 1</div><h4>找对人</h4><p>找到最需要你的人。</p></div>
+          <div class="fstep" style="margin-bottom:10px"><div class="n">ACTION 2</div><h4>说对话</h4><p>讲他们关心和听得懂的话。</p></div>
+          <div class="fstep"><div class="n">ACTION 3</div><h4>再放大</h4><p>把有效内容持续传播出去。</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>STEP 2 · 价值表达与练习</span></div>
+</section>
+
+<!-- ======================= 18 STEP3 账号定位四问 ======================= -->
+<section class="slide" data-title="STEP 3 账号定位 · 四个问题" data-chapter="PART 02 · 战略篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">STEP 03</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">STEP 03 · ACCOUNT POSITIONING</div>
+    <h2 class="tt" data-a style="--i:1">账号定位：你要以<em>什么形象</em>出现？</h2>
+    <p class="sub" data-a style="--i:2">确定对外展示的身份、受众、解决问题与承诺结果。定位不是虚无的口号，而是<b style="color:var(--gold)">用户关注你的核心理由</b>。</p>
+  </div>
+  <div class="body">
+    <div class="grid g4" style="height:100%">
+      <div class="card" data-a style="--i:3"><h3><span class="num cy">Q1</span>你是谁？</h3><p>清晰的身份标签：职业、角色、经历背书。</p></div>
+      <div class="card" data-a style="--i:4"><h3><span class="num cy">Q2</span>你帮助谁？</h3><p>具体的目标人群，而非"所有人"。</p></div>
+      <div class="card" data-a style="--i:5"><h3><span class="num cy">Q3</span>你解决什么问题？</h3><p>一个具体、可感知、高频出现的痛点。</p></div>
+      <div class="card gold" data-a style="--i:6"><h3><span class="num">Q4</span>你能提供什么结果？</h3><p>可承诺、可验证的交付结果，是关注的临门一脚。</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>STEP 3 · 账号定位四问</span></div>
+</section>
+
+<!-- ======================= 19 STEP3 六种账号模式 ======================= -->
+<section class="slide" data-title="STEP 3 适合个人的6种账号模式" data-chapter="PART 02 · 战略篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">6 MODES</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">STEP 03 · ACCOUNT MODES</div>
+    <h2 class="tt" data-a style="--i:1">适合个人的 <em>6 种账号模式</em></h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g3" style="grid-template-rows:1fr 1fr;height:100%">
+      <div class="card" data-a style="--i:2"><h3><span class="num cy">01</span>产品号</h3><p>以产品为核心主角，展示功能、细节与使用场景，实现专业直观的购买引导。</p></div>
+      <div class="card" data-a style="--i:3"><h3><span class="num cy">02</span>个人品牌号</h3><p>分享个人经历与价值观，展现真实人设，积累长期忠实的粉丝群。</p></div>
+      <div class="card" data-a style="--i:4"><h3><span class="num cy">03</span>专家号</h3><p>以专业知识为纽带，分享深度行业见解与实操经验，建立权威信任感。</p></div>
+      <div class="card" data-a style="--i:5"><h3><span class="num cy">04</span>媒体号</h3><p>解读行业资讯与最新热点，作为信息整合者，通过资源连接实现商业变现。</p></div>
+      <div class="card" data-a style="--i:6"><h3><span class="num cy">05</span>同城号</h3><p>聚焦本地生活服务与实体场景，结合地域关键词实现精准引流与转化。</p></div>
+      <div class="card gold" data-a style="--i:7"><h3><span class="num">06</span>商机合作号</h3><p>展示项目潜力和合作机会，分享成功案例，寻找志同道合的代理与伙伴。</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>STEP 3 · 6种账号模式</span></div>
+</section>
+
+<!-- ======================= 20 STEP3 三类账号详解 ======================= -->
+<section class="slide" data-title="STEP 3 产品号/同城号/个人品牌号" data-chapter="PART 02 · 战略篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">DETAIL</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">STEP 03 · DEEP DIVE</div>
+    <h2 class="tt" data-a style="--i:1">三类高频账号<em>详解</em></h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g3" style="height:100%">
+      <div class="card" data-a style="--i:2"><h3><span class="num cy" style="font-size:17px;padding-top:2px">产品号</span></h3>
+        <ul><li><b>核心主张</b>：产品为绝对主角，弱化个人出镜</li><li><b>细节剖析</b>：制作过程、使用前后对比建立信任</li><li><b>内容方向</b>：怎么使用 / 解决什么问题 / 怎样选择 / 真实反馈 / 常见疑问</li>
+        <li><b>时长建议</b>：无配音 7s·10-15s·15-35s；有配音 15-25s·25-45s·60s</li></ul>
+        <p style="font-size:12.5px;margin-top:8px"><i>适合</i>：自有产品、实体店、强带货需求的一人创业者。</p></div>
+      <div class="card" data-a style="--i:3"><h3><span class="num cy" style="font-size:17px;padding-top:2px">同城号</span></h3>
+        <ul><li><b>核心策略</b>：以本地生活与服务为内容逻辑，邻里感建立天然信任</li><li><b>地域关键词</b>：文案自然嵌入城市、区县、商圈名称</li><li><b>同城话题</b>：用平台热门同城标签增加曝光权重</li><li><b>位置锚点</b>：发布务必携带精准 POI 引导到店</li></ul>
+        <div style="margin-top:8px"><span class="pill">美容美业</span><span class="pill">家政服务</span><span class="pill">维修服务</span><span class="pill">实体门店</span></div></div>
+      <div class="card gold" data-a style="--i:4"><h3><span class="num" style="font-size:17px;padding-top:2px">个人品牌号</span></h3>
+        <ul><li><b>经历与观点分享</b>：独特经历、深度观点、代表作品，展现价值观体系</li><li><b>差异化思维模型</b>：在海量内容中脱颖而出，真实地表达自己</li><li><b>信任与影响</b>：不追求短期爆火，追求长期信任积累</li></ul>
+        <p style="font-size:12.5px;margin-top:8px;color:var(--gold)"><b>个人品牌不是包装，是稳定、可持续的信任资产。</b></p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>STEP 3 · 三类账号详解</span></div>
+</section>
+
+<!-- ======================= 21 STEP3 锁定人群5维度 ======================= -->
+<section class="slide" data-title="STEP 3 锁定人群5个维度" data-chapter="PART 02 · 战略篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">TARGET</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">STEP 03 · LOCK TARGET</div>
+    <h2 class="tt" data-a style="--i:1">锁定人群的 <em>5 个维度</em></h2>
+    <p class="sub" data-a style="--i:2">目标人群不能太宽：<b style="color:var(--red)">"所有想赚钱的人"</b>→ 内容杂乱、转化极低；要换成<b style="color:var(--green)">"想发展副业的 40-60 岁自由职业者"</b>这类精确描述。</p>
+  </div>
+  <div class="body tight">
+    <div class="grid g5" style="height:calc(100% - 74px)">
+      <div class="card" data-a style="--i:3"><h3><span class="num cy">1</span>性别</h3><p>明确受众的生理或社会性别属性，决定视觉风格与话术。</p></div>
+      <div class="card" data-a style="--i:4"><h3><span class="num cy">2</span>年龄与地域</h3><p>划分生命周期阶段及地理分布，捕捉生活场景与消费能力。</p></div>
+      <div class="card" data-a style="--i:5"><h3><span class="num cy">3</span>身份与职业</h3><p>界定社会角色与职场位置，锁定内容专业深度与痛点共鸣点。</p></div>
+      <div class="card" data-a style="--i:6"><h3><span class="num cy">4</span>问题与需求</h3><p>深挖急需解决的具体困难，提供针对性价值增量与解决方案。</p></div>
+      <div class="card" data-a style="--i:7"><h3><span class="num cy">5</span>兴趣与关注点</h3><p>分析日常偏好与信息敏感度，优化内容钩子，提升完播与粘性。</p></div>
+    </div>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card grn" data-a style="--i:8" style="padding:12px 18px"><p style="margin:0;font-size:13px"><b style="color:var(--green)">本地获客型</b>：想通过短视频获客的武汉实体店老板</p></div>
+      <div class="card grn" data-a style="--i:9" style="padding:12px 18px"><p style="margin:0;font-size:13px"><b style="color:var(--green)">效率提升型</b>：想用 AI 提高备课效率的中小学老师</p></div>
+      <div class="card grn" data-a style="--i:10" style="padding:12px 18px"><p style="margin:0;font-size:13px"><b style="color:var(--green)">副业发展型</b>：想发展副业的 40-60 岁自由职业者</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>STEP 3 · 锁定人群5维度</span></div>
+</section>
+
+<!-- ======================= 22 STEP3 九宫格+一句话公式 ======================= -->
+<section class="slide" data-title="STEP 3 人群画像九宫格 · 一句话定位" data-chapter="PART 02 · 战略篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">PERSONA</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">STEP 03 · PERSONA PROTOCOL</div>
+    <h2 class="tt" data-a style="--i:1">人群画像<em>九宫格</em> · 深度洞察工具</h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g21" style="height:100%">
+      <div class="grid g3" style="grid-template-rows:repeat(3,1fr);gap:10px">
+        <div class="card" data-a style="--i:2" style="padding:12px 16px"><h3 style="font-size:15px">他是谁？</h3><p style="font-size:12px;margin-top:4px">身份 · WHO</p></div>
+        <div class="card" data-a style="--i:3" style="padding:12px 16px"><h3 style="font-size:15px">他最想得到什么？</h3><p style="font-size:12px;margin-top:4px">渴望 · DESIRE</p></div>
+        <div class="card" data-a style="--i:4" style="padding:12px 16px"><h3 style="font-size:15px">他喜欢什么？</h3><p style="font-size:12px;margin-top:4px">偏好 · PREFERENCE</p></div>
+        <div class="card" data-a style="--i:5" style="padding:12px 16px"><h3 style="font-size:15px">他在哪里？</h3><p style="font-size:12px;margin-top:4px">平台与场景 · WHERE</p></div>
+        <div class="card" data-a style="--i:6" style="padding:12px 16px"><h3 style="font-size:15px">他担心什么？</h3><p style="font-size:12px;margin-top:4px">核心顾虑 · CONCERNS</p></div>
+        <div class="card" data-a style="--i:7" style="padding:12px 16px"><h3 style="font-size:15px">他信什么证据？</h3><p style="font-size:12px;margin-top:4px">信任依据 · EVIDENCE</p></div>
+        <div class="card" data-a style="--i:8" style="padding:12px 16px"><h3 style="font-size:15px">他正为什么发愁？</h3><p style="font-size:12px;margin-top:4px">痛点 · PAIN POINTS</p></div>
+        <div class="card" data-a style="--i:9" style="padding:12px 16px"><h3 style="font-size:15px">他为什么不行动？</h3><p style="font-size:12px;margin-top:4px">阻碍与拖延 · RESISTANCE</p></div>
+        <div class="card" data-a style="--i:10" style="padding:12px 16px"><h3 style="font-size:15px">他希望你怎样帮他？</h3><p style="font-size:12px;margin-top:4px">期待的核心帮助 · EXPECTATION</p></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="formula" data-a style="--i:11">
+          <p style="font-family:var(--fen);letter-spacing:.24em;color:var(--cyan);font-size:12px;margin-bottom:10px">ONE-SENTENCE FORMULA</p>
+          <div class="fx" style="font-size:22px">我是 <i>身份</i> ，<br>专门帮助 <i>人群</i> ，<br>获得 <em>结果</em> 。</div>
+        </div>
+        <div class="card gold" data-a style="--i:12"><h3 style="font-size:15px"><span class="tag gd">EXAMPLE</span>示例</h3>
+          <p style="font-size:13.5px">"我是做了 <b>12 年财税服务</b>的王老师，专门帮助<b>个体经营者</b>看懂财税问题，获得<b>少走弯路、安心经营</b>的结果。"</p>
+          <p style="font-size:12.5px;margin-top:6px;color:var(--gold)">具象化到具体场景，让陌生人 3 秒读懂你。</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>STEP 3 · 九宫格与一句话定位</span></div>
+</section>
+
+<!-- ======================= 23 STEP4 账号搭建3原则 ======================= -->
+<section class="slide" data-title="STEP 4 账号搭建3大原则" data-chapter="PART 02 · 战略篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">STEP 04</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">STEP 04 · ACCOUNT SETUP</div>
+    <h2 class="tt" data-a style="--i:1">账号搭建 <em>3 大原则</em></h2>
+    <p class="sub" data-a style="--i:2">主页是承接公域流量的第一站 —— 3 秒内让陌生人对你产生专业认知。</p>
+  </div>
+  <div class="body tight">
+    <div class="grid g3" style="height:100%">
+      <div class="card" data-a style="--i:3"><h3><span class="num cy">01</span>名字简单易懂</h3>
+        <p><b>核心原则</b>：降低记忆成本，确保用户一眼能看懂。</p>
+        <p><i>实战技巧</i>：最好包含行业关键词，提升搜索权重。</p></div>
+      <div class="card" data-a style="--i:4"><h3><span class="num cy">02</span>简介体现实力</h3>
+        <p><b>核心原则</b>：简介必须体现身份与价值。</p>
+        <p><i>实战技巧</i>：通过背书增强可信度，给出关注理由。</p></div>
+      <div class="card gold" data-a style="--i:5"><h3><span class="num">03</span>视觉元素一致</h3>
+        <p><b>核心原则</b>：头像、背景图、封面必须与账号定位一致。</p>
+        <p><i>实战技巧</i>：统一风格形成品牌记忆点，一眼认出你。</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>STEP 4 · 账号搭建3原则</span></div>
+</section>
+
+<!-- ======================= 24 STEP4 头像/简介/背景图 ======================= -->
+<section class="slide" data-title="STEP 4 头像·简介·背景图" data-chapter="PART 02 · 战略篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">PROFILE</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">STEP 04 · PROFILE</div>
+    <h2 class="tt" data-a style="--i:1">头像 · 简介 · 背景图<em>全套设计</em></h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g3" style="height:100%">
+      <div class="card" data-a style="--i:2"><h3><span class="num cy">头像</span>怎么选？</h3>
+        <ul><li><b>正面个人照</b>：清晰有亲和力的正面特写，建立真实连接</li><li><b>职业场景照</b>：与服务相关的真实场景，展示专业身份</li><li><b>品牌标识</b>：简洁高辨识度 LOGO，适用于企业号/机构号</li></ul>
+        <p style="font-size:12.5px;margin-top:8px;color:var(--red)"><b>避坑</b>：严禁模糊、过暗、风景照或与定位无关的图片。</p></div>
+      <div class="card gold" data-a style="--i:3"><h3><span class="num">简介</span>公式</h3>
+        <div class="formula" style="padding:14px;margin-top:10px"><div class="fx" style="font-size:16px">身份证明 + 帮助对象<br>+ 提供价值 + <em>行动引导</em></div></div>
+        <p style="font-size:12.5px;margin-top:10px"><i>示例</i>：10 年家庭教育经验（身份）｜每天分享亲子沟通方法（价值）｜帮助父母少焦虑、孩子更自信（结果）｜需要清单可私信（引导）</p></div>
+      <div class="card" data-a style="--i:4"><h3><span class="num cy">背景图</span>四原则</h3>
+        <ul><li><b>强化人设</b>：职业形象或视觉符号，强化身份认知</li><li><b>说明价值</b>：展示核心服务，给用户一个关注理由</li><li><b>展示场景</b>：工作现场或代表作品，用事实背书</li><li><b>精简易读</b>：文字少而有力，手机各种屏幕一眼看清</li></ul></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>STEP 4 · 头像简介背景图</span></div>
+</section>
+
+<!-- ======================= 25 STEP4 封面+主页要点 ======================= -->
+<section class="slide" data-title="STEP 4 作品封面 · 主页要点" data-chapter="PART 02 · 战略篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">COVER</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">STEP 04 · COVER DESIGN</div>
+    <h2 class="tt" data-a style="--i:1">作品封面设计 &amp; <em>主页文案要点</em></h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g21" style="height:100%">
+      <div class="card" data-a style="--i:2"><h3><span class="tag">COVER</span>封面三要素 + 万能公式</h3>
+        <ul style="margin-top:10px">
+          <li><b>风格尽量统一</b>：统一的画面风格，一眼看出主题，形成品牌感</li>
+          <li><b>突出核心主题</b>：提炼视频核心痛点，用利益点或悬念吸引点击</li>
+          <li><b>手机端清晰可视</b>：字体大而清晰，拒绝花哨堆砌，缩略图依然可读</li>
+          <li><b>经典万能公式</b>：知识类内容推荐"人物出镜 + 醒目大字标题"组合</li>
+        </ul>
+        <p style="margin-top:12px;font-size:13px"><i>检查清单</i>：标题字是否超过画面 30%？文字与背景是否高对比？有没有加粗异色处理？风格是否与内容一致？</p></div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="card gold" data-a style="--i:3"><h3 style="font-size:16px"><span class="tag gd">KEYWORDS</span>核心关键词前置</h3>
+          <p style="font-size:13px">主页简介把项目、产品卖点、核心关键词放在最前面，让用户 <b>3 秒扫到重点</b>。</p></div>
+        <div class="card red" data-a style="--i:4"><h3 style="font-size:16px"><span class="tag rd">WARNING</span>避免违规词</h3>
+          <p style="font-size:13px">用相关词语做替代，例如 "微信" → "私信领"、"加V" 等合规表达，避免触发平台限流。</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>STEP 4 · 封面与主页要点</span></div>
+</section>
+
+<!-- ======================= 26 STEP5 内容问题 ======================= -->
+<section class="slide" data-title="STEP 5 深度对标 · 80%是内容问题" data-chapter="PART 02 · 战略篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">STEP 05</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">STEP 05 · BENCHMARKING</div>
+    <h2 class="tt" data-a style="--i:1">短视频 80% 的问题，都是<em>内容问题</em></h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g4" style="height:calc(100% - 74px)">
+      <div class="card red" data-a style="--i:2"><h3><span class="num" style="color:var(--red)">01</span>创作迷茫</h3><p>不知道拍什么，每天面对镜头大脑一片空白。</p></div>
+      <div class="card red" data-a style="--i:3"><h3><span class="num" style="color:var(--red)">02</span>开头乏力</h3><p>前 3 秒留不住人，完播率极低，再好的内容也无法被完整消费。</p></div>
+      <div class="card red" data-a style="--i:4"><h3><span class="num" style="color:var(--red)">03</span>选题无效</h3><p>选题没人关心，陷入自说自话的误区，无法触达用户真实兴趣点。</p></div>
+      <div class="card red" data-a style="--i:5"><h3><span class="num" style="color:var(--red)">04</span>变现断层</h3><p>内容与变现目标无关，只追求虚高播放量，无法带来真实客户。</p></div>
+    </div>
+    <div class="quote" data-a style="--i:6" style="margin-top:16px;font-size:18px">核心解决方案：<b>找准对标账号，降低摸索成本</b> —— 已验证的内容路径，是新手最快的起跑线。</div>
+  </div>
+  <div class="sfoot"><span>STEP 5 · 内容问题诊断</span></div>
+</section>
+
+<!-- ======================= 27 STEP5 询盘制造机 ======================= -->
+<section class="slide" data-title="STEP 5 锁定询盘制造机" data-chapter="PART 02 · 战略篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">INQUIRY</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">STEP 05 · INQUIRY MACHINE</div>
+    <h2 class="tt" data-a style="--i:1">锁定"询盘制造机"，而非<em>"流量网红"</em></h2>
+    <p class="sub" data-a style="--i:2">找到你所在领域，其内容被验证能<b style="color:var(--gold)">持续、稳定带来高质量商业询盘</b>（而不仅仅是点赞或粉丝）的账号，并拆解其可复制的底层逻辑。</p>
+  </div>
+  <div class="body tight">
+    <div class="grid g3" style="height:calc(100% - 60px)">
+      <div class="card" data-a style="--i:3"><h3><span class="num cy">特征一</span>强商业意图</h3><p>账号首页简介、视频标题、评论区引导，均清晰指向 <b>"引导私信""领取资料""预约咨询"</b> 等明确商业动作。</p></div>
+      <div class="card" data-a style="--i:4"><h3><span class="num cy">特征二</span>高询盘密度</h3><p>爆款视频评论区充斥 <b>"怎么联系？""哪里买？""多少钱？"</b> 等潜在客户提问，而非仅仅"哈哈哈"或"真好看"。</p></div>
+      <div class="card gold" data-a style="--i:5"><h3><span class="num">特征三</span>内容即解决方案</h3><p>视频直接针对目标客户的<b>具体痛点、决策疑问或应用场景</b>进行专业解答，建立信任，自然催生询盘。</p></div>
+    </div>
+    <div class="quote" data-a style="--i:6" style="margin-top:14px;font-size:15px">心法：流量网红的火往往不可复制，但<b>"询盘制造机"的路径有迹可循</b>。</div>
+  </div>
+  <div class="sfoot"><span>STEP 5 · 询盘制造机</span></div>
+</section>
+
+<!-- ======================= 28 STEP5 四大渠道+三板斧 ======================= -->
+<section class="slide" data-title="STEP 5 四大渠道 · 三板斧拆解" data-chapter="PART 02 · 战略篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">4+3</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">STEP 05 · CHANNELS &amp; MODEL</div>
+    <h2 class="tt" data-a style="--i:1">找对标 <em>4 大渠道</em> × 询盘转化<em>三板斧</em></h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g2" style="height:100%">
+      <div class="card" data-a style="--i:2"><h3><span class="tag">CHANNELS</span>四大核心渠道（按优先级）</h3>
+        <ul style="margin-top:10px">
+          <li><b>A · 直击竞品腹地</b>：搜产品核心词、行业词、解决方案词；不看粉丝量，看是否开通企业组件、评论区有无真实业务咨询。</li>
+          <li><b>B · 挖掘异业高手</b>：目标客户画像相似但行业不同的成功者（降维打击）。如高端建材可参考高端定制旅游、豪华汽车销售。</li>
+          <li><b>C · 关注上下游及服务商</b>：软件服务商、行业协会、知名顾问的深度案例解析，其粉丝本身就是精准潜客，询盘质量极高。</li>
+          <li><b>D · 数据工具反查</b>：用蝉妈妈、飞瓜数据筛选粉丝增长平稳、发布频率稳定、分享率/收藏率明显高于点赞率的账号。</li>
+        </ul></div>
+      <div class="card gold" data-a style="--i:3"><h3><span class="tag gd">MODEL</span>询盘转化三板斧拆解</h3>
+        <div style="margin-top:12px">
+          <div class="fstep" style="margin-bottom:10px"><div class="n">板斧一</div><h4>内容钩子 · 如何吸引对的人</h4><p>话题围绕客户的"痛苦"或"渴望"设计；形式选口播、案例对比、流程演示还是客户证言？</p></div>
+          <div class="fstep" style="margin-bottom:10px"><div class="n">板斧二</div><h4>信任建立 · 如何让客户想找你聊</h4><p>如何呈现专业细节、数据、流程或成果？让观众觉得"你懂行，且能解决问题"。</p></div>
+          <div class="fstep"><div class="n">板斧三</div><h4>行动引导 · 如何让询盘发生</h4><p>口播、字幕还是评论区置顶？强引导"私信我，送你方案"还是弱引导"有类似问题可以交流"？</p></div>
+        </div></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>STEP 5 · 渠道与三板斧</span></div>
+</section>
+
+<!-- ======================= 29 PART03 分隔页 ======================= -->
+<section class="slide" data-title="PART 03 生产篇 · PHASE 2" data-chapter="PART 03 · 生产篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="divslide">
+    <div class="pnum">03</div>
+    <div class="pen" data-a style="--i:0">PART 03 · PHASE 2 · AI ENGINE PRODUCTION</div>
+    <h1 data-a style="--i:1">生产篇 · 内容生产</h1>
+    <p class="dsub" data-a style="--i:2">方向确定后，用 AI 引擎把想法变成视频：改写文案、准备素材、AI 制作，现场完成首条作品。</p>
+    <div class="steps" data-a style="--i:3">
+      <div class="sp"><b>STEP 06</b><span>文案改写</span></div>
+      <div class="sp"><b>STEP 07</b><span>素材准备</span></div>
+      <div class="sp"><b>STEP 08</b><span>AI 视频制作</span></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>PART 03 · 生产篇</span></div>
+</section>
+
+<!-- ======================= 30 STEP6 个人系统闭环 ======================= -->
+<section class="slide" data-title="STEP 6 文案改写 · 个人系统闭环" data-chapter="PART 03 · 生产篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">STEP 06</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">STEP 06 · CONTENT ARCHITECTURE</div>
+    <h2 class="tt" data-a style="--i:1">以一条内容开始，建立<em>个人生产系统</em></h2>
+    <p class="sub" data-a style="--i:2">全链路闭环：从想法到结果的标准化闭环 —— 将对标、文案、素材与复盘系统协同，把碎片化创作转化为可复制的生产力。</p>
+  </div>
+  <div class="body">
+    <div class="flow" data-a style="--i:3">
+      <div class="fstep"><div class="n">环节 01</div><h4>对标爆款文案</h4><p>找已验证的爆款，利用 AI 拆解重组、重新表达。</p></div>
+      <div class="farr">▶</div>
+      <div class="fstep"><div class="n">环节 02</div><h4>文案改写</h4><p>解决"说什么"：让好选题变成你的内容。</p></div>
+      <div class="farr">▶</div>
+      <div class="fstep"><div class="n">环节 03</div><h4>素材制作</h4><p>解决"怎么呈现"：个人素材库 + AI 工具高效产出。</p></div>
+      <div class="farr">▶</div>
+      <div class="fstep"><div class="n">环节 04</div><h4>发布复盘</h4><p>解决"怎样更好"：数据反馈持续优化，质量螺旋上升。</p></div>
+    </div>
+    <div class="quote" data-a style="--i:4" style="margin-top:22px">确保每一条内容都成为<b>产品</b>，而不是随手的碎片。</div>
+  </div>
+  <div class="sfoot"><span>STEP 6 · 个人系统闭环</span></div>
+</section>
+
+<!-- ======================= 31 STEP6 找拆改加 ======================= -->
+<section class="slide" data-title="STEP 6 找爆款·拆结构·改表达·加优势" data-chapter="PART 03 · 生产篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">REWRITE</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">STEP 06 · REWRITE FLOW</div>
+    <h2 class="tt" data-a style="--i:1">爆过的内容，还有<em>机会再爆</em></h2>
+    <p class="sub" data-a style="--i:2">对标不是照搬 —— 照搬会被判同质化；要学习爆款结构，再融入个人身份优势，实现原创表达。</p>
+  </div>
+  <div class="body">
+    <div class="flow" data-a style="--i:3">
+      <div class="fstep"><div class="n">STEP 1</div><h4>找爆款</h4><p>锁定同领域已验证的高数据内容。</p></div>
+      <div class="farr">▶</div>
+      <div class="fstep"><div class="n">STEP 2</div><h4>拆结构</h4><p>分析爆款底层逻辑与框架。</p></div>
+      <div class="farr">▶</div>
+      <div class="fstep"><div class="n">STEP 3</div><h4>改表达</h4><p>重塑语言与呈现方式。</p></div>
+      <div class="farr">▶</div>
+      <div class="fstep"><div class="n">STEP 4</div><h4>加自己</h4><p>代入个人身份优势与真实经历。</p></div>
+      <div class="farr">▶</div>
+      <div class="fstep" style="border-color:rgba(242,179,61,.5)"><div class="n" style="color:var(--gold)">OUTPUT</div><h4>新文案</h4><p>形成原创高质量脚本。</p></div>
+    </div>
+    <div class="grid g3" style="margin-top:20px">
+      <div class="card" data-a style="--i:4"><h3><span class="num cy">拆</span>看懂文案为什么有效</h3>
+        <ul><li><b>开头</b>怎样抓住注意（钩子定位）</li><li><b>中间</b>提供什么价值（干货与知识密度）</li><li><b>案例与情绪</b>：信任建立与情感共鸣</li><li><b>结尾</b>怎样引导互动（转化动作与社交引导）</li></ul></div>
+      <div class="card" data-a style="--i:5"><h3><span class="num cy">改</span>把别人内容改成你的表达</h3>
+        <ul><li>换成<b>你的真实经历</b></li><li>换成<b>你的产品服务</b></li><li>换成<b>你的语言习惯</b></li></ul>
+        <p style="font-size:12.5px;margin-top:8px;color:var(--gold)">保留核心逻辑，实现原创。</p></div>
+      <div class="card gold" data-a style="--i:6"><h3><span class="num">拼</span>融合多个优秀结构</h3>
+        <ul><li>用 <b>A 文案的逻辑</b></li><li>用<b>自己的案例和方法</b></li><li>用 <b>B 文案的开头</b></li><li>用 <b>C 文案的互动方式</b></li></ul>
+        <p style="font-size:12.5px;margin-top:8px">重新组合，生成全新优质内容。</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>STEP 6 · 找拆改加</span></div>
+</section>
+
+<!-- ======================= 32 STEP6 三段论 ======================= -->
+<section class="slide" data-title="STEP 6 爆火文案3段论" data-chapter="PART 03 · 生产篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">3-ACT</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">STEP 06 · 3-ACT STRUCTURE</div>
+    <h2 class="tt" data-a style="--i:1">爆火文案<em>三段论</em>：虎头 · 豹身 · 豹尾</h2>
+    <p class="sub" data-a style="--i:2">核心原则：<b style="color:var(--gold)">短视频只解决一个主要问题。</b></p>
+  </div>
+  <div class="body tight">
+    <div class="grid g3" style="height:100%">
+      <div class="card" data-a style="--i:3"><h3><span class="num cy">虎头</span>产生好奇，勾住用户</h3>
+        <ul><li><b>前 3 秒先留住人</b>：吸引人的第一句话</li><li>黄金首句打破沉默，让用户产生想听欲望</li><li>高质量音效、快速剪辑、特写镜头强行拉回注意力</li><li>高反差大字体封面，利益点/悬念呈现在第一帧</li><li><b>直接点名目标人群和问题</b>，让对的人产生"这不就是说的我吗"的共鸣</li></ul></div>
+      <div class="card" data-a style="--i:4"><h3><span class="num cy">豹身</span>提供价值，留住用户</h3>
+        <ul><li><b>用内容留住人</b>：简单清单结构</li><li>先讲结果，再讲方法</li><li>语言简单，避免长句</li><li>每一秒都有信息密度，剔除一切冗余</li></ul></div>
+      <div class="card gold" data-a style="--i:5"><h3><span class="num">豹尾</span>引发互动，引导行动</h3>
+        <ul><li>给观众一个<b>行动理由</b></li><li>引发共鸣与评论</li><li>引导收藏与私信咨询</li><li>完成内容变现闭环</li></ul></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>STEP 6 · 文案三段论</span></div>
+</section>
+
+<!-- ======================= 33 STEP6 六种开头+豹尾 ======================= -->
+<section class="slide" data-title="STEP 6 六种开头模板 · 豹尾话术" data-chapter="PART 03 · 生产篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">HOOKS</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">STEP 06 · OPENING TEMPLATES</div>
+    <h2 class="tt" data-a style="--i:1"><em>6 种吸引人的开头</em> × 豹尾行动话术</h2>
+    <p class="sub" data-a style="--i:2">多测试，找到适合自己人设的模板。</p>
+  </div>
+  <div class="body tight">
+    <div class="grid g3" style="height:calc(100% - 130px)">
+      <div class="card" data-a style="--i:3"><h3><span class="num cy">恐吓体</span></h3><p>"千万不要一上来就买设备！""别再××了！"</p></div>
+      <div class="card" data-a style="--i:4"><h3><span class="num cy">疑问体</span></h3><p>"为什么你的视频总是没人看？""××值不值？怎么办？"</p></div>
+      <div class="card" data-a style="--i:5"><h3><span class="num cy">故事体</span></h3><p>"我有一位 60 岁的学员……""我有一个朋友……"</p></div>
+      <div class="card" data-a style="--i:6"><h3><span class="num cy">揭秘体</span></h3><p>"很多人不知道……""××行业不敢说的真相"</p></div>
+      <div class="card" data-a style="--i:7"><h3><span class="num cy">数字体</span></h3><p>"3 步找到你的短视频方向""1 分钟学会××"</p></div>
+      <div class="card" data-a style="--i:8"><h3><span class="num cy">震惊体</span></h3><p>"没想到，一张照片也能做视频！""震惊！××居然……"</p></div>
+    </div>
+    <div class="grid g4" style="margin-top:14px">
+      <div class="card gold" data-a style="--i:9" style="padding:12px 16px"><h3 style="font-size:14px"><span class="tag gd">共鸣</span></h3><p style="font-size:12.5px">"你是不是也遇到过？"</p></div>
+      <div class="card gold" data-a style="--i:10" style="padding:12px 16px"><h3 style="font-size:14px"><span class="tag gd">收藏</span></h3><p style="font-size:12.5px">"觉得有用，先收藏起来。"</p></div>
+      <div class="card gold" data-a style="--i:11" style="padding:12px 16px"><h3 style="font-size:14px"><span class="tag gd">互动</span></h3><p style="font-size:12.5px">"你最想先学习哪一步？"（低门槛选择题）</p></div>
+      <div class="card gold" data-a style="--i:12" style="padding:12px 16px"><h3 style="font-size:14px"><span class="tag gd">咨询</span></h3><p style="font-size:12.5px">"有类似问题，可以留言交流。"</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>STEP 6 · 开头与豹尾</span></div>
+</section>
+
+<!-- ======================= 34 STEP7 素材库价值+四类素材 ======================= -->
+<section class="slide" data-title="STEP 7 素材准备 · 素材库与四类素材" data-chapter="PART 03 · 生产篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">STEP 07</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">STEP 07 · MATERIAL PREP</div>
+    <h2 class="tt" data-a style="--i:1">准备素材：构建<em>稳定产出的底层资产</em></h2>
+    <p class="sub" data-a style="--i:2">一个人也要建立自己的素材库 —— 素材库越完整，内容生产越稳定，是应对灵感枯竭的终极方案。</p>
+  </div>
+  <div class="body tight">
+    <div class="grid g4" style="height:calc(100% - 190px)">
+      <div class="card" data-a style="--i:3"><h3><span class="num cy">01</span>拒绝临时寻找</h3><p>不要每次创作时才找，避免资源缺失导致创作中断或效率低下。</p></div>
+      <div class="card" data-a style="--i:4"><h3><span class="num cy">02</span>多维复用价值</h3><p>一份优质素材可以多次使用，通过不同剪辑方式创造多元化内容。</p></div>
+      <div class="card" data-a style="--i:5"><h3><span class="num cy">03</span>科学分类保存</h3><p>平时注意积累，按人物、场景、产品等维度分类保存，方便检索。</p></div>
+      <div class="card gold" data-a style="--i:6"><h3><span class="num">04</span>稳定生产基石</h3><p>素材库越完整，内容生产越稳定，灵感枯竭时的终极方案。</p></div>
+    </div>
+    <div class="grid g4" style="margin-top:14px;height:176px">
+      <div class="card" data-a style="--i:7" style="overflow:auto"><h3 style="font-size:15px"><span class="tag">个人形象</span></h3>
+        <ul style="margin-top:6px"><li>正面照 · 半身照 · 生活照</li><li>办公场景 · 教学/服务现场</li><li>客户面谈 · 线上会议 · 反馈瞬间</li></ul></div>
+      <div class="card" data-a style="--i:8" style="overflow:auto"><h3 style="font-size:15px"><span class="tag">产品案例</span></h3>
+        <ul style="margin-top:6px"><li>多角度外观与特写、功能演示</li><li>服务流程、沟通签约瞬间</li><li>前后对比图、好评反馈、奖项证书</li></ul></div>
+      <div class="card" data-a style="--i:9" style="overflow:auto"><h3 style="font-size:15px"><span class="tag">故事知识</span></h3>
+        <ul style="margin-top:6px"><li>个人经历与创业故事</li><li>客户经常提出的问题</li><li>踩过的坑与解决方法、行业误区清单</li></ul></div>
+      <div class="card red" data-a style="--i:10" style="overflow:auto"><h3 style="font-size:15px"><span class="tag rd">隐私合规</span></h3>
+        <ul style="margin-top:6px"><li>客户画面需获得授权</li><li>不暴露他人隐私信息</li><li>图片不涉及隐私和侵权</li></ul></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>STEP 7 · 素材库与四类素材</span></div>
+</section>
+
+<!-- ======================= 35 STEP7 三原则+READY ======================= -->
+<section class="slide" data-title="STEP 7 素材3原则 · 实操READY检查" data-chapter="PART 03 · 生产篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">READY</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">STEP 07 · PRINCIPLES &amp; CHECK</div>
+    <h2 class="tt" data-a style="--i:1">素材准备 <em>3 个原则</em> × 实操 READY 检查</h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g21" style="height:100%">
+      <div class="grid" style="grid-template-rows:repeat(3,1fr);gap:12px">
+        <div class="card" data-a style="--i:2"><h3><span class="num cy">01</span>目标导向</h3><p>按文案准备对应画面，每一画面都为表达核心服务；拒绝无效素材堆砌，保持视觉与文案高度契合。</p></div>
+        <div class="card" data-a style="--i:3"><h3><span class="num cy">02</span>批量生产</h3><p>一次多拍、多存、多用；利用集中时间段完成高产出，通过多角度、多版本剪辑实现素材价值最大化。</p></div>
+        <div class="card gold" data-a style="--i:4"><h3><span class="num">03</span>分类管理</h3><p>建立结构化素材库（人物/产品/场景/案例/背景/音效），实现素材秒级搜索与调取，保障生产链条持续稳定输出。</p></div>
+      </div>
+      <div class="card grn" data-a style="--i:5" style="display:flex;flex-direction:column;justify-content:center">
+        <h3><span class="tag gn">CHECKLIST</span>实操素材准备好了吗？现场检查</h3>
+        <ul style="margin-top:14px">
+          <li><b>READY</b> · 确认网络账号、人物推广文案已就位</li>
+          <li><b>READY</b> · 手机可以正常上网</li>
+          <li><b>READY</b> · 系统账号可以正常登录</li>
+          <li><b>READY</b> · 图片不涉及隐私和侵权</li>
+        </ul>
+        <p style="margin-top:12px;font-size:13px;color:var(--green)"><b>保障实操顺利进行，现场出作品。</b></p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>STEP 7 · 三原则与READY检查</span></div>
+</section>
+
+<!-- ======================= 36 STEP8 AI系统能力 ======================= -->
+<section class="slide" data-title="STEP 8 AI视频制作 · 系统能力" data-chapter="PART 03 · 生产篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">STEP 08</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">STEP 08 · AI PRODUCTION</div>
+    <h2 class="tt" data-a style="--i:1">第八步：用 AI 把<em>想法变成视频</em></h2>
+    <p class="sub" data-a style="--i:2">认识 AI 系统核心生产力：现场体验图片生成、视频合成与动态化大片，每个人学以致用，产出属于自己的第一条作品。</p>
+  </div>
+  <div class="body tight">
+    <div class="grid g5" style="height:100%">
+      <div class="card" data-a style="--i:3"><h3><span class="num cy">01</span>辅助创作文案</h3><p>巧用热点与逻辑，生成高转化脚本。</p></div>
+      <div class="card" data-a style="--i:4"><h3><span class="num cy">02</span>数字人生成/克隆</h3><p>还原个人形象与姿态，24 小时不间断口播。</p></div>
+      <div class="card" data-a style="--i:5"><h3><span class="num cy">03</span>配音字幕多语言</h3><p>智能对齐，支持多语言全球化内容分发。</p></div>
+      <div class="card" data-a style="--i:6"><h3><span class="num cy">04</span>图文生成视频</h3><p>图片、文字一键生成动态化大片。</p></div>
+      <div class="card gold" data-a style="--i:7"><h3><span class="num">05</span>全域内容分发</h3><p>提高一个人的内容生产效率，探索更多应用。</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>STEP 8 · AI系统能力</span></div>
+</section>
+
+<!-- ======================= 37 STEP8 七类获客视频 ======================= -->
+<section class="slide" data-title="STEP 8 七类获客视频" data-chapter="PART 03 · 生产篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">7 TYPES</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">STEP 08 · 7 VIDEO TYPES</div>
+    <h2 class="tt" data-a style="--i:1"><em>7 类获客视频</em>，对应不同业务场景</h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g4" style="grid-template-rows:1fr 1fr;height:calc(100% - 56px)">
+      <div class="card" data-a style="--i:2"><h3><span class="num cy">01</span>克隆数字人口播视频</h3><p>专属数字人分身，稳定持续输出。</p></div>
+      <div class="card" data-a style="--i:3"><h3><span class="num cy">02</span>文字生成产品/项目短剧</h3><p>剧情化表达，增强代入感。</p></div>
+      <div class="card" data-a style="--i:4"><h3><span class="num cy">03</span>图片生成产品推广视频</h3><p>静态图秒变动态推广大片。</p></div>
+      <div class="card" data-a style="--i:5"><h3><span class="num cy">04</span>生成式口播短视频</h3><p>AI 口播，高效产出知识内容。</p></div>
+      <div class="card" data-a style="--i:6"><h3><span class="num cy">05</span>多姿态图片转爆款视频</h3><p>人物一致性引擎，多姿态自然呈现。</p></div>
+      <div class="card" data-a style="--i:7"><h3><span class="num cy">06</span>文字生成创意素材</h3><p>创意素材批量生成，丰富画面。</p></div>
+      <div class="card gold" data-a style="--i:8"><h3><span class="num">07</span>人物多场景/图生动作视频</h3><p>人物多场景穿越，动作自然生成。</p></div>
+      <div class="card grn" data-a style="--i:9" style="display:flex;align-items:center"><p style="margin:0;font-size:14px"><b style="color:var(--green)">现场目标</b>：每个人学以致用，在现场完成并产出属于自己的第一条爆款作品。</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>STEP 8 · 七类获客视频</span></div>
+</section>
+
+<!-- ======================= 38 PART04 分隔页 ======================= -->
+<section class="slide" data-title="PART 04 增长篇 · PHASE 3" data-chapter="PART 04 · 增长篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="divslide">
+    <div class="pnum">04</div>
+    <div class="pen" data-a style="--i:0">PART 04 · PHASE 3 · GROWTH &amp; SCALING</div>
+    <h1 data-a style="--i:1">增长篇 · 运营优化</h1>
+    <p class="dsub" data-a style="--i:2">作品做出来只是开始 —— 全域发布放大声量，数据复盘驱动持续改进与迭代。</p>
+    <div class="steps" data-a style="--i:3">
+      <div class="sp"><b>STEP 09</b><span>全域发布</span></div>
+      <div class="sp"><b>STEP 10</b><span>数据复盘 · 持续迭代</span></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>PART 04 · 增长篇</span></div>
+</section>
+
+<!-- ======================= 39 STEP9 发布时间+全域传播 ======================= -->
+<section class="slide" data-title="STEP 9 全域发布 · 时间与多平台" data-chapter="PART 04 · 增长篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">STEP 09</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">STEP 09 · OMNI PUBLISHING</div>
+    <h2 class="tt" data-a style="--i:1">全域发布：从<em>一个作品</em>到<em>全域传播</em></h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g21" style="height:100%">
+      <div class="card" data-a style="--i:2"><h3><span class="tag">TIMING</span>常见内容发布时间参考</h3>
+        <table class="tbl" style="margin-top:10px">
+          <tr><th>类型</th><th>黄金时段</th></tr>
+          <tr><td>通勤类</td><td>07:00-09:00 / 17:30-21:00</td></tr>
+          <tr><td>美食类</td><td>11:00-13:00 午餐期 / 17:00-19:00 晚餐期</td></tr>
+          <tr><td>知识类</td><td>12:00-14:00 午休碎片 / 20:00-22:00 睡前深度学习</td></tr>
+          <tr><td>亲子类</td><td>20:00-23:00 孩子入睡后 / 周末上午家庭共处</td></tr>
+          <tr><td>本地生活</td><td>18:00-22:00 休闲娱乐期 / 周末全天消费期</td></tr>
+        </table>
+        <p style="font-size:12px;margin-top:8px;color:var(--mut2)">以上仅供参考，核心在于根据目标人群的活动规律针对性测试，找到属于你账号的黄金发布时段。</p></div>
+      <div class="card gold" data-a style="--i:3"><h3><span class="tag gd">SCALE</span>再放大：多平台分发</h3>
+        <ul style="margin-top:10px">
+          <li><b>内容同步</b>：核心作品发布到抖音、视频号、快手、小红书等平台</li>
+          <li><b>平台适配</b>：根据不同平台的受众偏好与算法逻辑，调整标题、封面与呈现方式</li>
+          <li><b>矩阵化测试</b>：矩阵不是简单的重复，而是通过多版本持续测试，找到最优解</li>
+          <li><b>机会最大化</b>：让一份高质量内容在全网流转，创造更多被精准用户看见的机会</li>
+        </ul>
+        <div style="margin-top:12px"><span class="pill gd">抖音</span><span class="pill gd">视频号</span><span class="pill gd">快手</span><span class="pill gd">小红书</span></div></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>STEP 9 · 全域发布</span></div>
+</section>
+
+<!-- ======================= 40 STEP10 数据复盘 ======================= -->
+<section class="slide" data-title="STEP 10 数据复盘 · 持续迭代" data-chapter="PART 04 · 增长篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">STEP 10</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">STEP 10 · DATA REVIEW</div>
+    <h2 class="tt" data-a style="--i:1">数据复盘：用数据作为<em>内容迭代的罗盘</em></h2>
+    <p class="sub" data-a style="--i:2">及时止损与优化，让每一条内容都比上一条更好。</p>
+  </div>
+  <div class="body tight">
+    <div class="grid g3" style="height:calc(100% - 130px)">
+      <div class="card red" data-a style="--i:3"><h3><span class="bigstat" style="color:var(--red)">&lt;500</span></h3>
+        <p><b>播放量低于 500 次</b>：直接删除（或设为仅自己可见），避免拉低账号权重。</p></div>
+      <div class="card" data-a style="--i:4"><h3><span class="bigstat" style="color:var(--red)">&lt;15%</span></h3>
+        <p><b>完播率低于 15%</b>：需强化黄金 3 秒，或缩短视频时长。</p></div>
+      <div class="card gold" data-a style="--i:5"><h3><span class="bigstat" style="color:var(--gold)">互动</span></h3>
+        <p><b>根据互动数据选选题方向</b>，快速捕捉爆款基因并持续深耕。</p></div>
+    </div>
+    <div class="grid g4" style="margin-top:14px">
+      <div class="card" data-a style="--i:6" style="padding:14px 18px"><h3 style="font-size:15px"><span class="num cy">30</span>天日更</h3><p style="font-size:12.5px">给予算法充分判断时间，构建账号信用资产 —— 30 天是算法判断账号"活跃且优质"的窗口期。</p></div>
+      <div class="card" data-a style="--i:7" style="padding:14px 18px"><h3 style="font-size:15px"><span class="num cy">断更</span>风险</h3><p style="font-size:12.5px">中途断更易导致系统推荐降级，前期努力作废。</p></div>
+      <div class="card" data-a style="--i:8" style="padding:14px 18px"><h3 style="font-size:15px"><span class="num cy">高频</span>更新</h3><p style="font-size:12.5px">高频更新不仅是内容测试，更是权重复利。</p></div>
+      <div class="card grn" data-a style="--i:9" style="padding:14px 18px"><h3 style="font-size:15px"><span class="tag gn">LOOP</span>持续迭代</h3><p style="font-size:12.5px">复盘 → 优化 → 再发布，内容质量螺旋上升。</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>STEP 10 · 数据复盘</span></div>
+</section>
+
+<!-- ======================= 41 PART05 分隔页 ======================= -->
+<section class="slide" data-title="PART 05 运营篇 · 六章体系" data-chapter="PART 05 · 运营篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="divslide">
+    <div class="pnum">05</div>
+    <div class="pen" data-a style="--i:0">PART 05 · OPERATION SYSTEM</div>
+    <h1 data-a style="--i:1">运营篇 · 账号运营六章体系</h1>
+    <p class="dsub" data-a style="--i:2">从打标签到避坑，六章打通账号运营全流程 —— 让算法成为你的推手。</p>
+    <div class="steps" data-a style="--i:3">
+      <div class="sp"><b>第一章</b><span>打标签</span></div>
+      <div class="sp"><b>第二章</b><span>高效起号14条秘诀</span></div>
+      <div class="sp"><b>第三章</b><span>10个钩子设计</span></div>
+      <div class="sp"><b>第四章</b><span>3秒抓住与90秒留人</span></div>
+      <div class="sp"><b>第五章</b><span>5大养号策略</span></div>
+      <div class="sp"><b>第六章</b><span>账号运营6大雷区</span></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>PART 05 · 运营篇</span></div>
+</section>
+
+<!-- ======================= 42 第一章 打标签 ======================= -->
+<section class="slide" data-title="第一章 打标签 · 让算法成为推手" data-chapter="PART 05 · 运营篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">CH 01</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">CHAPTER 01 · TAGGING</div>
+    <h2 class="tt" data-a style="--i:1">第一章 · 打标签：让<em>算法成为你的推手</em></h2>
+    <p class="sub" data-a style="--i:2">标签不仅是给用户的，更是给算法阅读的说明 —— 精准的话题标签能直接缩短冷启动周期。</p>
+  </div>
+  <div class="body tight">
+    <div class="grid g21" style="height:100%">
+      <div>
+        <div class="grid g2" style="gap:12px">
+          <div class="card" data-a style="--i:2"><h3 style="font-size:16px"><span class="num cy">画面</span>打标签</h3><p style="font-size:12.5px">系统通过 OCR 抓取画面文字信息，转化为账号核心标签；画面文字、视觉呈现必须与实际业务强相关，避免推荐给无关人群。</p></div>
+          <div class="card" data-a style="--i:3"><h3 style="font-size:16px"><span class="num cy">话题</span>打标签</h3><p style="font-size:12.5px">#标签是算法识别的第一道入口。使用 #产品名+关联人群 组合，如 #护肤品 关联精致宝妈，通过产品锚点精准锁定目标受众。</p></div>
+        </div>
+        <div class="quote" data-a style="--i:4" style="margin-top:12px;font-size:14px">高相关原则：标签并非越多越好 —— 标签权重会引导算法分发的人群画像，<b>精准比数量更重要</b>。</div>
+      </div>
+      <div class="card gold" data-a style="--i:5"><h3><span class="tag gd">7 METHODS</span>七种打标签方法</h3>
+        <div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <span class="pill gd">标题打标签法</span><span class="pill gd">话题打标签法</span>
+          <span class="pill gd">身份打标签法</span><span class="pill gd">DOU+打标签法</span>
+          <span class="pill gd">文案打标签法</span><span class="pill gd">评论打标签法</span>
+          <span class="pill gd">画面打标签法</span><span class="pill">全方位覆盖算法识别维度</span>
+        </div>
+        <p style="margin-top:12px;font-size:12.5px">精准植入<b>核心关键词</b>与<b>人群关键词</b>，辅助算法快速锁定你的目标受众。</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>第一章 · 打标签</span></div>
+</section>
+
+<!-- ======================= 43 第二章 起号秘诀1-7 ======================= -->
+<section class="slide" data-title="第二章 高效起号14条秘诀(上)" data-chapter="PART 05 · 运营篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">CH 02</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">CHAPTER 02 · SECRETS 1-7</div>
+    <h2 class="tt" data-a style="--i:1">第二章 · 高效起号 <em>14 条实用秘诀（上）</em></h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g2" style="height:100%;gap:12px">
+      <div class="grid" style="gap:12px">
+        <div class="card" data-a style="--i:2" style="padding:14px 18px"><h3 style="font-size:15.5px"><span class="num cy">01</span>养号 3 天再发视频</h3><p style="font-size:12.5px">新号先模拟真实用户行为：每天 30 分钟刷同领域优质内容，点赞、评论、留言"学到了"，让系统认定账号类别，避免被误判为营销号。</p></div>
+        <div class="card" data-a style="--i:3" style="padding:14px 18px"><h3 style="font-size:15.5px"><span class="num cy">02</span>前 3 秒抓眼球</h3><p style="font-size:12.5px">用户划视频比翻朋友圈还快，开头必须戳痛点或抛悬念。黄金 3 秒决定视频能否突破初级流量池，对抗用户划走本能。</p></div>
+        <div class="card" data-a style="--i:4" style="padding:14px 18px"><h3 style="font-size:15.5px"><span class="num cy">03</span>蹭热点但别硬凑</h3><p style="font-size:12.5px">热点要和领域强相关，别追与账号定位无关的热点，否则粉丝觉得你不专注，系统也会因标签混乱导致推送人群偏差。保持垂直度与精准性。</p></div>
+        <div class="card" data-a style="--i:5" style="padding:14px 18px"><h3 style="font-size:15.5px"><span class="num cy">04</span>批量测试内容</h3><p style="font-size:12.5px">10 条视频别死磕一种形式，口播、图文、实拍多种形式测试，找到播放最高、互动最多的方向持续深耕，快速摸准用户偏好。</p></div>
+      </div>
+      <div class="grid" style="gap:12px">
+        <div class="card" data-a style="--i:6" style="padding:14px 18px"><h3 style="font-size:15.5px"><span class="num cy">05</span>优化封面标题</h3><p style="font-size:12.5px">采用粗体大字，确保背景与字体高反差；标题应自带流量属性，嵌入数字或情绪。</p></div>
+        <div class="card red" data-a style="--i:7" style="padding:14px 18px"><h3 style="font-size:15.5px"><span class="num" style="color:var(--red)">06</span>严格避免搬运</h3><p style="font-size:12.5px">二次创作必须深度去重：修改字幕、增加解说、叠加贴纸。直接下载转发会被算法标记为"低质内容"，面临账号严重限流风险。</p></div>
+        <div class="card" data-a style="--i:8" style="padding:14px 18px"><h3 style="font-size:15.5px"><span class="num cy">07</span>优先自然流量</h3><p style="font-size:12.5px">前几条不投钱，用自然流量验证系统初始偏好；测试发布时间（上午 vs 晚上）的流量反馈；对比镜头与文字解说的用户留存差异。</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>第二章 · 起号秘诀1-7</span></div>
+</section>
+
+<!-- ======================= 44 第二章 起号秘诀8-14 ======================= -->
+<section class="slide" data-title="第二章 高效起号14条秘诀(下)" data-chapter="PART 05 · 运营篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">CH 02</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">CHAPTER 02 · SECRETS 8-14</div>
+    <h2 class="tt" data-a style="--i:1">第二章 · 高效起号 <em>14 条实用秘诀（下）</em></h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g3" style="height:calc(100% - 66px)">
+      <div class="card" data-a style="--i:2"><h3><span class="num cy">08</span>分析数据优化</h3><p>用数据作为内容迭代的罗盘，及时止损与优化，根据互动数据选选题方向。</p></div>
+      <div class="card" data-a style="--i:3"><h3><span class="num cy">09</span>坚持日更 30 天</h3><p>给予算法充分判断时间，构建账号信用资产；30 天是算法判断账号"活跃且优质"的窗口期。</p></div>
+      <div class="card" data-a style="--i:4"><h3><span class="num cy">10</span>高频更新复利</h3><p>高频更新不仅是内容测试，更是权重复利；中途断更易导致系统推荐降级。</p></div>
+      <div class="card" data-a style="--i:5"><h3><span class="num cy">11</span>测试发布时间</h3><p>上午 vs 晚上对比流量反馈，找到属于你账号的黄金发布时段。</p></div>
+      <div class="card" data-a style="--i:6"><h3><span class="num cy">12</span>对比内容形式</h3><p>对比镜头实拍与文字解说的用户留存差异，选出最优表达形式。</p></div>
+      <div class="card" data-a style="--i:7"><h3><span class="num cy">13</span>快速捕捉爆款</h3><p>根据互动数据选选题方向，发现爆款基因立即持续深耕放大。</p></div>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card red" data-a style="--i:8" style="padding:12px 18px"><h3 style="font-size:15px"><span class="tag rd">提示 14</span>避免频繁换赛道</h3><p style="font-size:12.5px">保持账号垂直度是长久之计，频繁换赛道会让算法无所适从。</p></div>
+      <div class="card red" data-a style="--i:9" style="padding:12px 18px"><h3 style="font-size:15px"><span class="tag rd">提示 15</span>不要过于依赖 DOU+</h3><p style="font-size:12.5px">DOU+ 只是锦上添花，内容本身质量和算法匹配度才是核心，付费流量不能替代优质内容的自然推荐逻辑。</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>第二章 · 起号秘诀8-14</span></div>
+</section>
+
+<!-- ======================= 45 第三章 钩子设计 ======================= -->
+<section class="slide" data-title="第三章 10个钩子设计" data-chapter="PART 05 · 运营篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">CH 03</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">CHAPTER 03 · HOOK DESIGN</div>
+    <h2 class="tt" data-a style="--i:1">第三章 · 让用户<em>忍不住互动</em>的钩子设计</h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g5" style="height:100%">
+      <div class="card" data-a style="--i:2"><h3><span class="num cy">01</span>开头3秒放亮点</h3><p>开头 3 秒放亮点和悬念，利用反差效果留住用户，完播为王。</p></div>
+      <div class="card" data-a style="--i:3"><h3><span class="num cy">02</span>结尾主动抛问题</h3><p>在视频结尾设计互动环节，引导网友对作品评论。</p></div>
+      <div class="card" data-a style="--i:4"><h3><span class="num cy">03</span>蹭热门话题</h3><p>热度叠加大众关注，让算法容易将内容推给感兴趣的潜在用户。</p></div>
+      <div class="card" data-a style="--i:5"><h3><span class="num cy">04</span>及时回复评论</h3><p>通过高频互动拉近与粉丝距离，促进二次互动，维持账号活跃权重。</p></div>
+      <div class="card gold" data-a style="--i:6"><h3><span class="num">05</span>封面醒目文字</h3><p>封面图需清晰，标题直接点出痛点或问题，最大化视频点击率。</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>第三章 · 钩子设计</span></div>
+</section>
+
+<!-- ======================= 46 第四章 留人+算法 ======================= -->
+<section class="slide" data-title="第四章 3秒抓住与90秒留人" data-chapter="PART 05 · 运营篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">CH 04</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">CHAPTER 04 · RETENTION</div>
+    <h2 class="tt" data-a style="--i:1">第四章 · 算法第一指标：<em>3 秒抓住与 90 秒留人</em></h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g21" style="height:100%">
+      <div class="grid" style="gap:10px">
+        <div class="card" data-a style="--i:2" style="padding:12px 18px"><h3 style="font-size:15px"><span class="num cy">01</span>开头 3 秒出痛点</h3><p style="font-size:12.5px">用户产生共鸣才会继续看下去。</p></div>
+        <div class="card" data-a style="--i:3" style="padding:12px 18px"><h3 style="font-size:15px"><span class="num cy">02</span>内容精炼剔除冗余</h3><p style="font-size:12.5px">删掉一切无关内容，确保每一秒都有价值。</p></div>
+        <div class="card" data-a style="--i:4" style="padding:12px 18px"><h3 style="font-size:15px"><span class="num cy">03</span>设置周期性小钩子</h3><p style="font-size:12.5px">每隔 10-15 秒抛出一个新悬念，不断刷新用户注意力。</p></div>
+        <div class="card" data-a style="--i:5" style="padding:12px 18px"><h3 style="font-size:15px"><span class="num cy">04</span>开头给予结尾预期</h3><p style="font-size:12.5px">明确告诉用户看到最后能获得什么，如"最后教你省钱大招"。</p></div>
+        <div class="card gold" data-a style="--i:6" style="padding:12px 18px"><h3 style="font-size:15px"><span class="num">05</span>严格控制视频时长</h3><p style="font-size:12.5px">新手建议 15-30 秒，降低心理门槛，大幅提升完播率。</p></div>
+      </div>
+      <div class="card" data-a style="--i:7" style="background:linear-gradient(165deg,rgba(53,195,240,.10),rgba(13,23,41,.92))"><h3><span class="tag">ALGORITHM</span>一分钟看懂算法底层逻辑</h3>
+        <p style="font-size:13px;margin-top:8px">短视频平台是<b>"做注意力的生意"</b>，核心考核指标：完播率、互动率。</p>
+        <div style="margin-top:10px">
+          <div class="fstep" style="margin-bottom:8px"><div class="n">冷启动测试 0-200</div><p>丢进小流量池，监测 5 秒停留、完播。<b style="color:var(--cyan2)">对策：前 3 秒抛钩子，字幕配音很重要。</b></p></div>
+          <div class="fstep" style="margin-bottom:8px"><div class="n">扩量推荐 200-1.2w</div><p>根据点赞/评论/转发决定是否推更大池子。<b style="color:var(--cyan2)">对策：加互动话术"你遇到过吗？"</b></p></div>
+          <div class="fstep"><div class="n">爆发期 1.2w+</div><p>考核用户停留时长。<b style="color:var(--cyan2)">对策：结尾留悬念拉时长。</b></p></div>
+        </div></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>第四章 · 留人与算法</span></div>
+</section>
+
+<!-- ======================= 47 第五章 养号策略 ======================= -->
+<section class="slide" data-title="第五章 5大养号策略" data-chapter="PART 05 · 运营篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">CH 05</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">CHAPTER 05 · ACCOUNT NURTURING</div>
+    <h2 class="tt" data-a style="--i:1">第五章 · <em>5 大养号策略</em>，打造高权重账号</h2>
+    <p class="sub" data-a style="--i:2">养号的核心逻辑：让系统和观众都喜欢你 —— <b style="color:var(--gold)">越专一，越容易被推荐。</b></p>
+  </div>
+  <div class="body tight">
+    <div class="grid g5" style="height:calc(100% - 100px)">
+      <div class="card" data-a style="--i:3"><h3><span class="num cy">01</span>内容垂直</h3><p>账号垂直度直接决定算法识别效率，混乱的定位会导致分发给错误人群，拉低账号权重。</p></div>
+      <div class="card" data-a style="--i:4"><h3><span class="num cy">02</span>标签精准</h3><p>主动贴标签：垂直领域分类；用 DOU+ 定向投放，让算法快速锁定精准粉丝。</p></div>
+      <div class="card" data-a style="--i:5"><h3><span class="num cy">03</span>选对发布时间</h3><p>没有人会在凌晨 3 点看职场干货。基础版选大众活跃时段，进阶版看粉丝活跃曲线。</p></div>
+      <div class="card" data-a style="--i:6"><h3><span class="num cy">04</span>互动技巧</h3><p>高频回复评论、引导二次互动，维持账号活跃权重与粉丝粘性。</p></div>
+      <div class="card gold" data-a style="--i:7"><h3><span class="num">05</span>配套工具</h3><p>善用平台工具与数据面板，持续监测并优化账号表现。</p></div>
+    </div>
+    <div class="card red" data-a style="--i:8" style="margin-top:14px;padding:14px 20px">
+      <h3 style="font-size:16px"><span class="tag rd">新号启动军规</span></h3>
+      <p style="font-size:13px;margin-top:6px">前 5 条视频必须聚焦一个细分领域 · 每条内容严格控制在 15 秒内确保高完播率 · 让系统快速识别并固定账号标签 · 示例：发美食教程就别掺杂搞笑段子 · 确定方向后围绕"问题+解法"持续深耕 · 每周至少 1 条优质视频，持续输出强化用户记忆与系统信任度。</p></div>
+  </div>
+  <div class="sfoot"><span>第五章 · 养号策略</span></div>
+</section>
+
+<!-- ======================= 48 第六章 六大雷区 ======================= -->
+<section class="slide" data-title="第六章 账号运营6大雷区" data-chapter="PART 05 · 运营篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">CH 06</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">CHAPTER 06 · PITFALLS</div>
+    <h2 class="tt" data-a style="--i:1">第六章 · 账号运营 <em>6 大雷区</em>，避开少走半年弯路</h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g3" style="grid-template-rows:1fr 1fr;height:100%;gap:12px">
+      <div class="card red" data-a style="--i:2" style="padding:13px 18px"><h3 style="font-size:15px"><span class="num" style="color:var(--red)">雷区1</span>定位模糊</h3><p style="font-size:12px">内容横跨多个领域，粉丝画像混乱，推荐精准度下降 40%。<b style="color:var(--green)">解法：执行"21天法则"，只留一个记忆点。</b></p></div>
+      <div class="card red" data-a style="--i:3" style="padding:13px 18px"><h3 style="font-size:15px"><span class="num" style="color:var(--red)">雷区2</span>违规私域导流</h3><p style="font-size:12px">主页/作品/评论直接展示微信号，会被判定"恶意截流"，严重者权重清零。<b style="color:var(--green)">解法：用企业号"私信"组件等合规方式。</b></p></div>
+      <div class="card red" data-a style="--i:4" style="padding:13px 18px"><h3 style="font-size:15px"><span class="num" style="color:var(--red)">雷区3</span>数据造假</h3><p style="font-size:12px">买粉买赞刷量，账号背负假数据，永久禁止进入流量池甚至封号。<b style="color:var(--green)">解法：引导真实互动，自然流量沉淀。</b></p></div>
+      <div class="card red" data-a style="--i:5" style="padding:13px 18px"><h3 style="font-size:15px"><span class="num" style="color:var(--red)">雷区4</span>高频删改</h3><p style="font-size:12px">24 小时内删除 &gt;2 条视频，会清空用户行为数据，触发账号重置保护。<b style="color:var(--green)">解法：设为"仅自己可见"代替物理删除。</b></p></div>
+      <div class="card red" data-a style="--i:6" style="padding:13px 18px"><h3 style="font-size:15px"><span class="num" style="color:var(--red)">雷区5</span>忽视负反馈</h3><p style="font-size:12px">系统根据用户行为判定内容质量，负面率超标权重直接降缓。<b style="color:var(--green)">解法：立即针对性调整选题。</b></p></div>
+      <div class="card red" data-a style="--i:7" style="padding:13px 18px"><h3 style="font-size:15px"><span class="num" style="color:var(--red)">雷区6</span>商业化硬植入</h3><p style="font-size:12px">硬广引发反感，完播互动双降。<b style="color:var(--green)">解法：安全变现结构——前30秒痛点方案→中段产品自然植入→结尾福利引导。</b></p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>第六章 · 六大雷区</span></div>
+</section>
+
+<!-- ======================= 49 起号六大方法 ======================= -->
+<section class="slide" data-title="起号6大方法 · 实操路径" data-chapter="PART 05 · 运营篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">6 WAYS</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">OPERATION · 6 STARTUP METHODS</div>
+    <h2 class="tt" data-a style="--i:1">起号 <em>6 大方法</em>：从 0 到 1 打造黄金账号</h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g3" style="grid-template-rows:1fr 1fr;height:100%;gap:12px">
+      <div class="card" data-a style="--i:2" style="padding:13px 18px"><h3 style="font-size:15.5px"><span class="num cy">01</span>模仿爆款</h3><p style="font-size:12.5px">找同领域数据好的视频，拆解结构快速复刻。</p></div>
+      <div class="card" data-a style="--i:3" style="padding:13px 18px"><h3 style="font-size:15.5px"><span class="num cy">02</span>信息差选题</h3><p style="font-size:12.5px">公式："99% 人不知道的××技巧""××行业不敢说的真相"。案例："建筑行业不会告诉你的 3 个踩坑点"。</p></div>
+      <div class="card" data-a style="--i:4" style="padding:13px 18px"><h3 style="font-size:15.5px"><span class="num cy">03</span>设计互动</h3><p style="font-size:12.5px">视频中埋争议点："你觉得这种情况该不该收彩礼？"或故意说错话引发纠错评论。</p></div>
+      <div class="card" data-a style="--i:5" style="padding:13px 18px"><h3 style="font-size:15.5px"><span class="num cy">04</span>蹭热点</h3><p style="font-size:12.5px">结构：热点事件 + 专业解读 + 引导关注。案例：明星离婚事件→法律科普→"想学更多婚姻法点个关注"。</p></div>
+      <div class="card" data-a style="--i:6" style="padding:13px 18px"><h3 style="font-size:15.5px"><span class="num cy">05</span>立人设</h3><p style="font-size:12.5px">固定开场：动作/台词/道具（如敲桌子、标志性帽子）。案例："我是XX，每天分享一个 AI 小技巧"。</p></div>
+      <div class="card gold" data-a style="--i:7" style="padding:13px 18px"><h3 style="font-size:15.5px"><span class="num">06</span>批量账号赛马</h3><p style="font-size:12.5px">同时做 3 个账号：纯干货号、剧情号、混剪号赛马，保留数据好的。</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>起号6大方法</span></div>
+</section>
+
+<!-- ======================= 50 PART06 分隔页 ======================= -->
+<section class="slide" data-title="PART 06 获客篇 · 打粉引流" data-chapter="PART 06 · 获客篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="divslide">
+    <div class="pnum">06</div>
+    <div class="pen" data-a style="--i:0">PART 06 · LEAD GENERATION</div>
+    <h1 data-a style="--i:1">获客篇 · 打粉引流逻辑</h1>
+    <p class="dsub" data-a style="--i:2">打粉引流视频，不只是追求播放量 —— 它让对的人看见你、理解你，并愿意进一步行动。</p>
+    <div class="steps" data-a style="--i:3">
+      <div class="sp"><b>6.1</b><span>引流价值链</span></div>
+      <div class="sp"><b>6.2</b><span>精准人群思维</span></div>
+      <div class="sp"><b>6.3</b><span>五个必要环节</span></div>
+      <div class="sp"><b>6.4</b><span>六类引流视频</span></div>
+      <div class="sp"><b>6.5</b><span>诊断与作品标准</span></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>PART 06 · 获客篇</span></div>
+</section>
+
+<!-- ======================= 51 引流价值链 ======================= -->
+<section class="slide" data-title="6.1 一条引流视频的价值链路" data-chapter="PART 06 · 获客篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">VALUE</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">LEAD VIDEO VALUE CHAIN</div>
+    <h2 class="tt" data-a style="--i:1">一条引流视频的<em>价值链路</em></h2>
+  </div>
+  <div class="body">
+    <div class="flow" data-a style="--i:2">
+      <div class="fstep"><div class="n">STEP 01</div><h4>看见</h4><p>选题进入目标人群视野。</p></div>
+      <div class="farr">▶</div>
+      <div class="fstep"><div class="n">STEP 02</div><h4>停留</h4><p>开头让人愿意继续看。</p></div>
+      <div class="farr">▶</div>
+      <div class="fstep"><div class="n">STEP 03</div><h4>内容</h4><p>证明你懂他的问题。</p></div>
+      <div class="farr">▶</div>
+      <div class="fstep" style="border-color:rgba(242,179,61,.5)"><div class="n" style="color:var(--gold)">STEP 04</div><h4>行动</h4><p>明确告诉他下一步做什么。</p></div>
+    </div>
+    <div class="grid g2" style="margin-top:22px">
+      <div class="card red" data-a style="--i:3"><h3><span class="tag rd">普通流量视频</span></h3>
+        <ul style="margin-top:8px"><li>看完就结束</li><li>内容面向更宽泛的人群</li><li>重点追求播放和互动</li><li>缺少明确承接路径</li></ul></div>
+      <div class="card grn" data-a style="--i:4"><h3><span class="tag gn">打粉引流视频</span></h3>
+        <ul style="margin-top:8px"><li><b>看完有下一步</b></li><li>内容服务具体人群</li><li>围绕真实问题建立信任</li><li>给出清晰、自然的行动引导</li></ul></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>6.1 引流价值链</span></div>
+</section>
+
+<!-- ======================= 52 精准人群 ======================= -->
+<section class="slide" data-title="6.2 精准人群比泛流量更重要" data-chapter="PART 06 · 获客篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">PRECISE</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">PRECISION OVER VOLUME</div>
+    <h2 class="tt" data-a style="--i:1">精准人群，比泛流量<em>更重要</em></h2>
+  </div>
+  <div class="body">
+    <div class="grid g21" style="height:100%">
+      <div class="formula" data-a style="--i:2" style="display:flex;flex-direction:column;justify-content:center;height:100%">
+        <div class="fx" style="font-size:30px">1 万次无关播放<br><span style="color:var(--mut);font-size:22px">可能不如</span><br><em>100 次精准观看</em></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="card" data-a style="--i:3"><h3><span class="num cy">为什么？</span></h3>
+          <p>内容越清楚地回答 <b>"这是讲给谁的"</b>，越容易建立信任，也越容易形成定向转化。</p></div>
+        <div class="card gold" data-a style="--i:4"><h3><span class="num">关键认知</span></h3>
+          <p>引流视频的成功标准不是播放量，而是：<b>对的人是否看见你、理解你、并愿意进一步行动。</b></p></div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>6.2 精准人群</span></div>
+</section>
+
+<!-- ======================= 53 五个必要环节 ======================= -->
+<section class="slide" data-title="6.3 高质量引流视频5个必要环节" data-chapter="PART 06 · 获客篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">5 STEPS</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">5 ESSENTIAL STEPS</div>
+    <h2 class="tt" data-a style="--i:1">高质量引流视频的 <em>5 个必要环节</em></h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g5" style="height:100%">
+      <div class="card" data-a style="--i:2"><h3><span class="num cy">01</span>精准选题</h3><p>说目标人群正在关心的事，进入他的视野。</p></div>
+      <div class="card" data-a style="--i:3"><h3><span class="num cy">02</span>开头吸引</h3><p>快速给出继续看的理由，3 秒内勾住人。</p></div>
+      <div class="card" data-a style="--i:4"><h3><span class="num cy">03</span>痛点共鸣</h3><p>让观众感到你理解他，建立情感连接。</p></div>
+      <div class="card" data-a style="--i:5"><h3><span class="num cy">04</span>价值输出</h3><p>给方法、给判断、给可信案例，证明你懂行。</p></div>
+      <div class="card gold" data-a style="--i:6"><h3><span class="num">05</span>行动引导</h3><p>自然告诉他下一步怎么做，完成承接闭环。</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>6.3 五个必要环节</span></div>
+</section>
+
+<!-- ======================= 54 六类引流视频+诊断 ======================= -->
+<section class="slide" data-title="6.4 六类打粉引流视频 · 问题诊断" data-chapter="PART 06 · 获客篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">6 TYPES</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">6 VIDEO TYPES &amp; DIAGNOSIS</div>
+    <h2 class="tt" data-a style="--i:1"><em>6 类打粉引流视频</em> × 有播放没结果的 <em>5 处卡点</em></h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g21" style="height:100%">
+      <div class="grid g2" style="gap:10px">
+        <div class="card" data-a style="--i:2" style="padding:12px 16px"><h3 style="font-size:15px"><span class="num cy">1</span>数字人口播</h3><p style="font-size:12px">稳定持续输出，效率最高。</p></div>
+        <div class="card" data-a style="--i:3" style="padding:12px 16px"><h3 style="font-size:15px"><span class="num cy">2</span>知识问答</h3><p style="font-size:12px">解决具体问题，精准获客。</p></div>
+        <div class="card" data-a style="--i:4" style="padding:12px 16px"><h3 style="font-size:15px"><span class="num cy">3</span>个人IP·AI仿真</h3><p style="font-size:12px">沉淀长期认知，提升视觉表现。</p></div>
+        <div class="card" data-a style="--i:5" style="padding:12px 16px"><h3 style="font-size:15px"><span class="num cy">4</span>真人实拍</h3><p style="font-size:12px">建立真实信任，拉近距离。</p></div>
+        <div class="card" data-a style="--i:6" style="padding:12px 16px"><h3 style="font-size:15px"><span class="num cy">5</span>产品体验</h3><p style="font-size:12px">展示使用过程，直观可信。</p></div>
+        <div class="card" data-a style="--i:7" style="padding:12px 16px"><h3 style="font-size:15px"><span class="num cy">6</span>使用场景</h3><p style="font-size:12px">帮助用户做选择，促进转化。</p></div>
+      </div>
+      <div class="card red" data-a style="--i:8"><h3><span class="tag rd">DIAGNOSIS</span>有播放却没结果？通常卡在这 5 处</h3>
+        <ul style="margin-top:12px">
+          <li><b>① 选题太宽</b>：没有对准具体人群</li>
+          <li><b>② 开头太慢</b>：3 秒内没给出看的理由</li>
+          <li><b>③ 内容没有对象</b>：自说自话，泛泛而谈</li>
+          <li><b>④ 只讲观点不解决问题</b>：缺乏可落地的价值</li>
+          <li><b>⑤ 没有自然的下一步</b>：看完不知道做什么</li>
+        </ul></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>6.4 六类视频与诊断</span></div>
+</section>
+
+<!-- ======================= 55 作品标准+定位认知 ======================= -->
+<section class="slide" data-title="6.5 作品标准6关 · 定位认知" data-chapter="PART 06 · 获客篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">STANDARD</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">PUBLISH STANDARD</div>
+    <h2 class="tt" data-a style="--i:1">一条值得发布的视频，至少<em>过这六关</em></h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g6" style="height:calc(100% - 110px)">
+      <div class="card" data-a style="--i:2" style="text-align:center;padding:16px 10px"><h3 style="justify-content:center"><span class="num cy">1</span></h3><p style="font-size:13px"><b>对象明确</b></p></div>
+      <div class="card" data-a style="--i:3" style="text-align:center;padding:16px 10px"><h3 style="justify-content:center"><span class="num cy">2</span></h3><p style="font-size:13px"><b>开头清楚</b></p></div>
+      <div class="card" data-a style="--i:4" style="text-align:center;padding:16px 10px"><h3 style="justify-content:center"><span class="num cy">3</span></h3><p style="font-size:13px"><b>画面可看</b></p></div>
+      <div class="card" data-a style="--i:5" style="text-align:center;padding:16px 10px"><h3 style="justify-content:center"><span class="num cy">4</span></h3><p style="font-size:13px"><b>选题具体</b></p></div>
+      <div class="card" data-a style="--i:6" style="text-align:center;padding:16px 10px"><h3 style="justify-content:center"><span class="num cy">5</span></h3><p style="font-size:13px"><b>内容有用</b></p></div>
+      <div class="card gold" data-a style="--i:7" style="text-align:center;padding:16px 10px"><h3 style="justify-content:center"><span class="num">6</span></h3><p style="font-size:13px"><b>行动自然</b></p></div>
+    </div>
+    <div class="quote" data-a style="--i:8" style="margin-top:16px;font-size:16px">
+      关键认知：定位不是追最热门的赛道 —— 真正的定位，是找到<b>你能持续回答的问题方向</b>：既要有人需要，也要与你的经历、表达方式和持续投入能力匹配。
+    </div>
+  </div>
+  <div class="sfoot"><span>6.5 作品标准与定位认知</span></div>
+</section>
+
+<!-- ======================= 56 课堂练习+口播节奏 ======================= -->
+<section class="slide" data-title="6.6 课堂练习 · 高效口播5个节奏点" data-chapter="PART 06 · 获客篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">PRACTICE</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">CLASS PRACTICE · RHYTHM</div>
+    <h2 class="tt" data-a style="--i:1">课堂练习 × 高效口播视频的 <em>5 个节奏点</em></h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g21" style="height:100%">
+      <div class="card gold" data-a style="--i:2"><h3><span class="tag gd">PRACTICE</span>用一句话，写出你的个人定位</h3>
+        <div class="formula" style="margin-top:14px;padding:16px">
+          <div class="fx" style="font-size:19px">我是 <i>＿＿</i> ，我帮助 <i>＿＿</i> 类型的人，<br>通过 <i>＿＿</i> 内容，解决 <em>＿＿</em> 问题。</div>
+        </div>
+        <p style="margin-top:14px;font-size:14px"><b>检验三件事</b>：</p>
+        <div style="margin-top:8px"><span class="pill gd">是否具体？</span><span class="pill gd">是否可信？</span><span class="pill gd">是否能持续？</span></div></div>
+      <div class="card" data-a style="--i:3"><h3><span class="tag">RHYTHM</span>一条高效口播视频的 5 个节奏点</h3>
+        <div style="margin-top:12px">
+          <div class="fstep" style="margin-bottom:8px"><div class="n">节奏 1</div><h4>共鸣</h4><p>指出对方正在经历的问题。</p></div>
+          <div class="fstep" style="margin-bottom:8px"><div class="n">节奏 2</div><h4>方案</h4><p>给方法、判断或清晰步骤。</p></div>
+          <div class="fstep" style="margin-bottom:8px"><div class="n">节奏 3</div><h4>可信</h4><p>用例子或画面增强可信度。</p></div>
+          <div class="fstep" style="margin-bottom:8px"><div class="n">节奏 4</div><h4>分享</h4><p>告诉观众下一步怎么做。</p></div>
+          <div class="fstep"><div class="n">节奏 5</div><h4>快速给出继续看的理由</h4><p>开头即钩子，一直做到视频导出。</p></div>
+        </div></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>6.6 课堂练习与口播节奏</span></div>
+</section>
+
+<!-- ======================= 57 PART07 分隔页 ======================= -->
+<section class="slide" data-title="PART 07 落地篇 · 8天+2个月" data-chapter="PART 07 · 落地篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="divslide">
+    <div class="pnum">07</div>
+    <div class="pen" data-a style="--i:0">PART 07 · LANDING SYSTEM</div>
+    <h1 data-a style="--i:1">落地篇 · 8 天课程 + 2 个月陪跑</h1>
+    <p class="dsub" data-a style="--i:2">第一个月系统学习，完成从工具掌握到变现路径的完整闭环训练；后两个月实操陪跑，围绕作品、账号与个人目标深度实战。</p>
+    <div class="steps" data-a style="--i:3">
+      <div class="sp"><b>PHASE 01</b><span>第1个月 · 系统学习</span></div>
+      <div class="sp"><b>PHASE 02</b><span>后2个月 · 实操陪跑</span></div>
+      <div class="sp"><b>FORMAT</b><span>每周末全天 · 边学边做边修改</span></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>PART 07 · 落地篇</span></div>
+</section>
+
+<!-- ======================= 58 学习安排 ======================= -->
+<section class="slide" data-title="7.1 1个月学习+2个月陪跑" data-chapter="PART 07 · 落地篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">PLAN</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">LEARNING ARRANGEMENT</div>
+    <h2 class="tt" data-a style="--i:1"><em>1 个月学习 + 2 个月陪跑</em>的教学安排</h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g2" style="height:calc(100% - 60px)">
+      <div class="card" data-a style="--i:2"><h3><span class="tag">PHASE 01</span>第一个月：系统学习</h3>
+        <p style="margin-top:10px">完成从工具掌握到变现路径的完整闭环训练，构建坚实的 AI 内容创业底层逻辑。</p>
+        <ul style="margin-top:10px">
+          <li><b>课次</b>：9 次课程 / 月，每周六、周日全天</li>
+          <li><b>上午</b>：AI 应用与运营方法</li>
+          <li><b>下午</b>：实战操作与案例练习</li>
+          <li><b>日常</b>：作业、点评与复盘</li>
+          <li><b>反馈</b>：针对性问题实时解决</li>
+        </ul>
+        <p style="margin-top:10px;font-size:13px;color:var(--cyan2)"><i>边学 · 边做 · 边修改</i></p></div>
+      <div class="card gold" data-a style="--i:3"><h3><span class="tag gd">PHASE 02</span>后两个月：实操陪跑</h3>
+        <p style="margin-top:10px">围绕作品、账号与个人目标进行深度实战，在真实市场环境中获得反馈。</p>
+        <div style="margin-top:14px">
+          <div class="fstep" style="margin-bottom:10px"><div class="n">TRACK 1</div><h4>作品打磨</h4><p>持续实战，每条作品都经过点评优化。</p></div>
+          <div class="fstep" style="margin-bottom:10px"><div class="n">TRACK 2</div><h4>账号增长</h4><p>深度复盘，数据驱动动态优化。</p></div>
+          <div class="fstep"><div class="n">TRACK 3</div><h4>目标达成</h4><p>围绕个人目标交付可衡量的结果。</p></div>
+        </div></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>7.1 学习安排</span></div>
+</section>
+
+<!-- ======================= 59 Day1-2 ======================= -->
+<section class="slide" data-title="7.2 第1-2天课表" data-chapter="PART 07 · 落地篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">DAY 1-2</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">DAY 1-2 · FIND DIRECTION</div>
+    <h2 class="tt" data-a style="--i:1">第 1-2 天：找到方向，做出<em>第一条视频</em></h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g2" style="height:100%">
+      <div class="card" data-a style="--i:2"><h3><span class="num cy">DAY 1</span>找到方向，做出第一条视频</h3>
+        <p style="margin-top:8px;color:var(--cyan2);font-weight:600">上午模块 · 看懂 AI 轻创业的机会</p>
+        <ul><li>了解 AI 内容创业趋势，洞察行业底层逻辑</li><li>找到适合自己的赛道与差异化定位</li><li>制定个人学习路径与变现里程碑计划</li></ul>
+        <p style="margin-top:10px;color:var(--cyan2);font-weight:600">下午模块 · 掌握剪映与爆款模板</p>
+        <ul><li>通晓剪辑流程、转场、音效与特效</li><li>深度拆解复刻 3 类高流量爆款模板</li><li>现场完成第一条个人原创短视频</li></ul></div>
+      <div class="card gold" data-a style="--i:3"><h3><span class="num">DAY 2</span>打造专属数字人，启动个人账号</h3>
+        <p style="margin-top:8px;color:var(--gold);font-weight:600">上午模块 · 克隆你的数字人分身</p>
+        <ul><li>打造专属数字人形象与声音</li><li>掌握数字人口播合成方法</li><li>学会提升视频吸引力的技巧</li></ul>
+        <p style="margin-top:10px;color:var(--gold);font-weight:600">下午模块 · 新账号快速冷启动</p>
+        <ul><li>掌握 6 种实用起号方法</li><li>完成账号定位与主页优化</li><li>建立个人账号启动计划</li></ul></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>7.2 第1-2天课表</span></div>
+</section>
+
+<!-- ======================= 60 Day3-4 ======================= -->
+<section class="slide" data-title="7.3 第3-4天课表" data-chapter="PART 07 · 落地篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">DAY 3-4</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">DAY 3-4 · ORIGINAL CONTENT</div>
+    <h2 class="tt" data-a style="--i:1">第 3-4 天：数字人 × 实拍融合，<em>内容更原创</em></h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g2" style="height:100%">
+      <div class="card" data-a style="--i:2"><h3><span class="num cy">DAY 3</span>数字人与实拍融合，让内容更原创</h3>
+        <p style="margin-top:8px;color:var(--cyan2);font-weight:600">上午模块 · 解决数字人视频同质化</p>
+        <ul><li>学会 AI 与实拍融合，突破传统瓶颈</li><li>掌握多种原创视频玩法，打造差异化内容</li><li>提升内容流畅度与吸引力，增强粉丝粘性</li></ul>
+        <p style="margin-top:10px;color:var(--cyan2);font-weight:600">下午模块 · 现场发布与账号辅导</p>
+        <ul><li>优化标题、封面、话题和发布时间，提升爆发率</li><li>现场完成发布，从"学会"直接跨越到"产出"</li><li>老师一对一诊断账号，找到流量卡点</li></ul></div>
+      <div class="card gold" data-a style="--i:3"><h3><span class="num">DAY 4</span>掌握多类型内容与精准获客</h3>
+        <p style="margin-top:8px;color:var(--gold);font-weight:600">上午模块 · 解锁 3 类主流视频</p>
+        <ul><li>AI 仿真视频：针对痛点高效产出</li><li>超现实视觉体验：AI + 实拍合成，打破虚拟边界</li><li>掌握 5 种精准获客实战路径，建立高效内容转化漏斗</li></ul>
+        <p style="margin-top:10px;color:var(--gold);font-weight:600">下午模块 · 流量数据诊断</p>
+        <ul><li>数据驱动优化，深度拆解视频底层数据表现</li><li>精准锁定流量增长点与流失环节</li><li>定制化个人账号专属优化方案</li></ul></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>7.3 第3-4天课表</span></div>
+</section>
+
+<!-- ======================= 61 Day5-6 ======================= -->
+<section class="slide" data-title="7.4 第5-6天课表" data-chapter="PART 07 · 落地篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">DAY 5-6</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">DAY 5-6 · BRAND &amp; SCALE</div>
+    <h2 class="tt" data-a style="--i:1">第 5-6 天：个人品牌 × <em>批量生产放大效率</em></h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g2" style="height:100%">
+      <div class="card" data-a style="--i:2"><h3><span class="num cy">DAY 5</span>打造个人品牌，把流量变成长期资产</h3>
+        <p style="margin-top:8px;color:var(--cyan2);font-weight:600">上午模块 · 成为个人品牌</p>
+        <ul><li>完成定位与人设，建立可持续的内容体系</li><li>多种精准获客方式，公域流量私域化</li></ul>
+        <p style="margin-top:10px;color:var(--cyan2);font-weight:600">下午模块 · 变现路径设计</p>
+        <ul><li>把流量转化为可持续的变现路径</li><li>设计私域承接与转化流程</li></ul></div>
+      <div class="card gold" data-a style="--i:3"><h3><span class="num">DAY 6</span>批量生产内容，放大个人效率</h3>
+        <p style="margin-top:8px;color:var(--gold);font-weight:600">上午模块 · AI 批量生成视频</p>
+        <ul><li>掌握 AI 内容生产流程</li><li>提升视频原创度与制作效率</li><li>学习矩阵账号的运营技巧</li></ul>
+        <p style="margin-top:10px;color:var(--gold);font-weight:600">下午模块 · 批量发布与矩阵管理</p>
+        <ul><li>学会多个账号的矩阵管理</li><li>掌握数据化日常管理方法</li><li>获得可复用的矩阵运营模型</li></ul></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>7.4 第5-6天课表</span></div>
+</section>
+
+<!-- ======================= 62 Day7-8 ======================= -->
+<section class="slide" data-title="7.5 第7-8天课表" data-chapter="PART 07 · 落地篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">DAY 7-8</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">DAY 7-8 · CONVERSION &amp; GRADUATION</div>
+    <h2 class="tt" data-a style="--i:1">第 7-8 天：AI 带货 × <em>影视创作新赛道</em></h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g2" style="height:100%">
+      <div class="card" data-a style="--i:2"><h3><span class="num cy">DAY 7</span>掌握 AI 带货，建立转化能力</h3>
+        <p style="margin-top:8px;color:var(--cyan2);font-weight:600">上午模块 · 打造高转化带货视频</p>
+        <ul><li>学会带货视频制作流程</li><li>掌握流量与转化技巧</li><li>完成脚本和视频制作</li></ul>
+        <p style="margin-top:10px;color:var(--cyan2);font-weight:600">下午模块 · 发布、复盘与转化优化</p>
+        <ul><li>现场发布并学习转化数据优化</li><li>优化话术与成交路径</li></ul></div>
+      <div class="card gold" data-a style="--i:3"><h3><span class="num">DAY 8</span>解锁 AI 影视创作新赛道</h3>
+        <p style="margin-top:8px;color:var(--gold);font-weight:600">上午模块 · AI 影视创作</p>
+        <ul><li>掌握爆款影视脚本结构</li><li>学习 6 种 AI 影视生成方法</li><li>掌握画面与音效的优化技巧</li></ul>
+        <p style="margin-top:10px;color:var(--gold);font-weight:600">下午模块 · 作品点评与结业规划</p>
+        <ul><li>老师一对一点评结业作品</li><li>复盘核心学习成果，规划下一步</li></ul></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>7.5 第7-8天课表</span></div>
+</section>
+
+<!-- ======================= 63 8天带走什么 ======================= -->
+<section class="slide" data-title="7.6 8天课程你能带走什么" data-chapter="PART 07 · 落地篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">TAKEAWAY</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">WHAT YOU TAKE AWAY</div>
+    <h2 class="tt" data-a style="--i:1">8 天课程，你能<em>带走什么</em>？</h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g5" style="height:calc(100% - 130px)">
+      <div class="card" data-a style="--i:2"><h3><span class="num cy">01</span>战略规划与IP定位</h3><p>个人 AI 创业发展规划，清晰的个人定位。</p></div>
+      <div class="card" data-a style="--i:3"><h3><span class="num cy">02</span>数字资产与核心技术</h3><p>专属 AI 数字人与声音，短视频制作与运营方法。</p></div>
+      <div class="card" data-a style="--i:4"><h3><span class="num cy">03</span>AI带货与影视创作能力</h3><p>带货转化与 AI 影视创作双线能力。</p></div>
+      <div class="card" data-a style="--i:5"><h3><span class="num cy">04</span>实操方法与作品产出</h3><p>多条可发布的实操作品，现场产出。</p></div>
+      <div class="card gold" data-a style="--i:6"><h3><span class="num">05</span>规模思路与落地计划</h3><p>内容运营路径 + 2 个月落地执行计划。</p></div>
+    </div>
+    <div class="card grn" data-a style="--i:7" style="margin-top:14px;padding:14px 20px">
+      <h3 style="font-size:16px"><span class="tag gn">WHY PRACTICE</span>为什么我们强调"实战"？每个核心模块都包含：</h3>
+      <div style="margin-top:8px"><span class="pill">老师现场演示</span><span class="pill">学员当堂操作</span><span class="pill">作品发布训练</span><span class="pill">数据复盘优化</span><span class="pill">一对一账号诊断</span><span class="pill">课后作业与点评</span></div>
+      <p style="margin-top:8px;font-size:13px;color:var(--green)"><b>听是第一步，做出成果才是学习。</b></p></div>
+  </div>
+  <div class="sfoot"><span>7.6 8天带走什么</span></div>
+</section>
+
+<!-- ======================= 64 双轨OPC ======================= -->
+<section class="slide" data-title="7.7 双轨OPC模式" data-chapter="PART 07 · 落地篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">OPC</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">DUAL-TRACK OPC MODEL</div>
+    <h2 class="tt" data-a style="--i:1">双轨 OPC 模式：<em>个人轻创业 × 企业降本增效</em></h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g2" style="height:100%">
+      <div class="card" data-a style="--i:2"><h3><span class="tag">个人赛道</span>个人 OPC · 轻创业</h3>
+        <p style="font-size:13px;margin-top:8px"><b>适用主体</b>：副业从业者、自由职业、宝妈、失业转型者、职场副业、小微个体户</p>
+        <ul style="margin-top:8px">
+          <li><b>核心重塑</b>：从零搭建个人 AI 创业体系，内容生产、获客、运营闭环</li>
+          <li><b>解决痛点</b>：没团队、没技术、不会做内容、不会获客、不会运营</li>
+          <li><b>交付方式</b>：个人培训 + AI 系统授权，一人快速搭建轻资产业务闭环</li>
+          <li><b>轻资产创业</b>：无房租、无人工、无库存</li>
+        </ul></div>
+      <div class="card gold" data-a style="--i:3"><h3><span class="tag gd">企业赛道</span>企业 OPC · 降本增效</h3>
+        <p style="font-size:13px;margin-top:8px"><b>适用主体</b>：传统企业、生产制造、本地服务企业、需要营销推广企业、线下缺流量企业</p>
+        <ul style="margin-top:8px">
+          <li><b>局部模块改造</b>：线上推广、营销获客、品牌运营，保留原有核心生产体系</li>
+          <li><b>解决痛点</b>：营销团队成本高、获客贵、流量少、推广低效、传统人力过重</li>
+          <li><b>交付方式</b>：企业定制培训 + 智能体矩阵部署，打造"小团队 + AI 智能体"专属营销单元</li>
+          <li><b>目标</b>：降低企业运营开支，降本增效</li>
+        </ul></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>7.7 双轨OPC模式</span></div>
+</section>
+
+<!-- ======================= 65 企业OPC落地+对比 ======================= -->
+<section class="slide" data-title="7.8 企业OPC落地路径 · 同行对比" data-chapter="PART 07 · 落地篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">VS</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">ENTERPRISE LANDING &amp; COMPARISON</div>
+    <h2 class="tt" data-a style="--i:1">企业 OPC <em>落地路径</em> × 与市面同行对比</h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g21" style="height:100%">
+      <div class="card" data-a style="--i:2"><h3><span class="tag">PATH</span>企业联盟接入四步</h3>
+        <div style="margin-top:12px">
+          <div class="fstep" style="margin-bottom:8px"><div class="n">STEP 1</div><h4>免费培训赋能</h4><p>评估数字化现状，制定专属升级路径，降低企业认知与转型门槛。</p></div>
+          <div class="fstep" style="margin-bottom:8px"><div class="n">STEP 2</div><h4>AI 矩阵部署</h4><p>智能体矩阵系统自采、企业私有化模型训练，建立"小团队 + AI 营销单元"，轻量化投入。</p></div>
+          <div class="fstep" style="margin-bottom:8px"><div class="n">STEP 3</div><h4>全闭环落地服务</h4><p>AI 视频/文字/海报全自动化，全域精准获客系统实时跟踪。</p></div>
+          <div class="fstep"><div class="n">STEP 4</div><h4>数字化私域运营</h4><p>沉淀数字资产。目标：不改动核心生产线，仅通过 AI 轻量化改造降低 70% 营销成本。</p></div>
+        </div></div>
+      <div class="card gold" data-a style="--i:3"><h3><span class="tag gd">COMPARISON</span>对比市面 90% 网红 OPC 培训机构</h3>
+        <table class="tbl" style="margin-top:10px;font-size:12px">
+          <tr><th>维度</th><th>市面同行</th><th>铭咖双轨 OPC</th></tr>
+          <tr><td>业务属性</td><td>追风口、短期流量项目</td><td><b style="color:var(--green)">体系原生核心业务，企业长期战略赛道</b></td></tr>
+          <tr><td>技术支撑</td><td>无自研系统，拼凑第三方免费工具</td><td><b style="color:var(--green)">自主研发商用智能体矩阵 + AI 终端</b></td></tr>
+          <tr><td>盈利模式</td><td>高价社群收费、收割学员</td><td><b style="color:var(--green)">免费培训赋能，靠系统合规落地盈利</b></td></tr>
+          <tr><td>落地能力</td><td>只教工具、只讲理论，无变现路径</td><td><b style="color:var(--green)">教学·工具·陪跑·项目商单·孵化·结果交付</b></td></tr>
+          <tr><td>业务生态</td><td>单一培训业务，无生态支撑</td><td><b style="color:var(--green)">四大业务闭环，人才·企业双赛道全覆盖</b></td></tr>
+        </table></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>7.8 企业OPC与对比</span></div>
+</section>
+
+<!-- ======================= 66 合伙人盈利管道 ======================= -->
+<section class="slide" data-title="7.9 合伙人8大盈利管道" data-chapter="PART 07 · 落地篇">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">REVENUE</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">PARTNER REVENUE PIPELINES</div>
+    <h2 class="tt" data-a style="--i:1">合伙人 <em>8 大盈利管道</em> · 全链路变现</h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g4" style="grid-template-rows:1fr 1fr;height:100%;gap:12px">
+      <div class="card" data-a style="--i:2" style="padding:13px 18px"><h3 style="font-size:15px"><span class="num cy">01</span>AI轻创业服务费</h3><p style="font-size:12px">面向个人创业者的定制入门服务与现金流。</p></div>
+      <div class="card" data-a style="--i:3" style="padding:13px 18px"><h3 style="font-size:15px"><span class="num cy">02</span>全国招募分润</h3><p style="font-size:12px">全国招募网络的高分润机制。</p></div>
+      <div class="card" data-a style="--i:4" style="padding:13px 18px"><h3 style="font-size:15px"><span class="num cy">03</span>AI内容制作服务</h3><p style="font-size:12px">短视频制作、海报等代运营创作服务。</p></div>
+      <div class="card" data-a style="--i:5" style="padding:13px 18px"><h3 style="font-size:15px"><span class="num cy">04</span>企业OPC项目服务费</h3><p style="font-size:12px">高客单高复购，企业客户全生命周期的终身收益。</p></div>
+      <div class="card" data-a style="--i:6" style="padding:13px 18px"><h3 style="font-size:15px"><span class="num cy">05</span>系统及算力盈利</h3><p style="font-size:12px">基于 AI 系统使用与算力消耗的技术变现。</p></div>
+      <div class="card" data-a style="--i:7" style="padding:13px 18px"><h3 style="font-size:15px"><span class="num cy">06</span>企业培训课程</h3><p style="font-size:12px">为企业提供定制化 AI 培训课程变现。</p></div>
+      <div class="card" data-a style="--i:8" style="padding:13px 18px"><h3 style="font-size:15px"><span class="num cy">07</span>商单分成</h3><p style="font-size:12px">被动管道收入，对海量商单实现持续分润。</p></div>
+      <div class="card gold" data-a style="--i:9" style="padding:13px 18px"><h3 style="font-size:15px"><span class="num">08</span>人才输送 + 智能终端</h3><p style="font-size:12px">AI 人才孵化输送佣金；AI 智能终端硬件+服务双收益，拓展线下场景。</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>7.9 合伙人盈利管道</span></div>
+</section>
+
+<!-- ======================= 67 结尾页 ======================= -->
+<section class="slide" data-title="结语 · 行动从今天开始" data-chapter="结语">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="cover">
+    <div class="orbit"><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div></div>
+    <div class="en" data-a style="--i:0">ACTION STARTS TODAY</div>
+    <h1 data-a style="--i:1" style="font-size:64px">行动，从<span class="hl">今天</span>开始</h1>
+    <p class="sub" data-a style="--i:2" style="margin-top:20px;font-size:18px;max-width:820px">
+      先完成一条视频，再跑通一个闭环，最后形成一套系统。<br>
+      让对的人看见你、理解你，并愿意与你同行。
+    </p>
+    <div class="meta" data-a style="--i:3">
+      <div class="mi"><span>BRAND</span><b>铭咖AI商学院</b></div>
+      <div class="mi"><span>COMPANY</span><b>数智源（武汉）智能科技有限公司</b></div>
+      <div class="mi"><span>MENTOR</span><b>王靖元</b></div>
+    </div>
+    <div class="quote" data-a style="--i:4" style="margin-top:34px;max-width:640px;font-size:15px">
+      聚焦是成功的开始 —— <b>先服务一类主要人群，先解决一个主要问题，把有效内容持续传播出去。</b>
+    </div>
+  </div>
+  <div class="sfoot"><span>AI短视频爆款实战10步法 · 感谢观看</span></div>
+</section>
+
+</div></div>
+
+<div id="counter"><b>01</b> / 67</div>
+<div id="hint">↑ ↓ 翻页 · G 总览 · T 目录 · F 全屏</div>
+<div id="hud">
+  <button id="btnToc" title="目录 (T)">☰</button>
+  <button id="btnOv" title="总览 (G)">▦</button>
+  <button id="btnFs" title="全屏 (F)">⛶</button>
+  <button id="btnPrev" title="上一页 (↑)">▲</button>
+  <button id="btnNext" title="下一页 (↓)">▼</button>
+</div>
+<aside id="toc"><h3>目录 · CONTENTS</h3><div id="tocList"></div></aside>
+<div id="ov"><h3>幻灯片总览 · OVERVIEW（点击跳转，Esc 关闭）</h3><div class="og" id="ovGrid"></div></div>
+
+<script>
+(function(){
+  var deck = document.getElementById('deck');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var N = slides.length;
+  var cur = 0;
+  var progress = document.getElementById('progress');
+  var counter = document.getElementById('counter');
+  var chapterTag = document.getElementById('chapterTag');
+  var toc = document.getElementById('toc');
+  var ov = document.getElementById('ov');
+
+  /* ---- fit 1280x720 to viewport ---- */
+    /* ---- fit 1280x720 to viewport (PC) or stack (mobile) ---- */
+  var isMobile = function(){ return window.innerWidth <= 900; };
+  function fit(){
+    if(isMobile()){
+      document.body.classList.add('mobile');
+      deck.style.transform = '';
+      deck.style.transformOrigin = '';
+    } else {
+      document.body.classList.remove('mobile');
+      var s = Math.min(window.innerWidth/1280, window.innerHeight/720);
+      deck.style.transform = 'scale('+s+')';
+      deck.style.transformOrigin = 'center center';
+    }
+  }
+  window.addEventListener('resize', fit); fit();
+
+  function pad(n){ return (n<10?'0':'')+n; }
+  function go(n, instant){
+    cur = Math.max(0, Math.min(N-1, n));
+    slides.forEach(function(s,i){
+      if(i===cur){ s.classList.add('active'); }
+      else { s.classList.remove('active'); }
+    });
+    progress.style.width = ((cur+1)/N*100)+'%';
+    counter.innerHTML = '<b>'+pad(cur+1)+'</b> / '+pad(N);
+    var ch = slides[cur].getAttribute('data-chapter')||'';
+    chapterTag.textContent = ch;
+    /* toc highlight */
+    var items = document.querySelectorAll('#tocList .ti');
+    items.forEach(function(it){ it.classList.toggle('cur', +it.getAttribute('data-i')===cur); });
+    var ovItems = document.querySelectorAll('#ovGrid .oc');
+    ovItems.forEach(function(it){ it.classList.toggle('cur', +it.getAttribute('data-i')===cur); });
+    if(window.location.hash !== '#/'+(cur+1)) { try{ history.replaceState(null,'','#/'+(cur+1)); }catch(e){} }
+    /* on mobile, scroll the active slide into view */
+    if(isMobile() && slides[cur]){
+      var rect = slides[cur].getBoundingClientRect();
+      var targetTop = rect.top + window.pageYOffset - 8;
+      window.scrollTo({ top: targetTop, behavior: instant ? 'auto' : 'smooth' });
+    }
+  }
+  function next(){ go(cur+1); }
+  function prev(){ go(cur-1); }
+
+  /* ---- build TOC & overview ---- */
+  var tocList = document.getElementById('tocList');
+  var ovGrid = document.getElementById('ovGrid');
+  slides.forEach(function(s,i){
+    var t = s.getAttribute('data-title') || ('Slide '+(i+1));
+    var b1 = document.createElement('button');
+    b1.className='ti'; b1.setAttribute('data-i', i);
+    b1.innerHTML = '<b>'+pad(i+1)+'</b>'+t;
+    b1.addEventListener('click', function(){ go(i); toc.classList.remove('open'); });
+    tocList.appendChild(b1);
+    var b2 = document.createElement('button');
+    b2.className='oc'; b2.setAttribute('data-i', i);
+    b2.innerHTML = '<b>'+pad(i+1)+'</b>'+t;
+    b2.addEventListener('click', function(){ go(i); ov.classList.remove('open'); });
+    ovGrid.appendChild(b2);
+  });
+
+  /* ---- keyboard ---- */
+  document.addEventListener('keydown', function(e){
+    if(e.key==='ArrowDown' || e.key==='PageDown' || e.key===' '){ e.preventDefault(); next(); }
+    else if(e.key==='ArrowUp' || e.key==='PageUp'){ e.preventDefault(); prev(); }
+    else if(e.key==='Home'){ e.preventDefault(); go(0); }
+    else if(e.key==='End'){ e.preventDefault(); go(N-1); }
+    else if(e.key==='Escape'){ toc.classList.remove('open'); ov.classList.remove('open'); }
+    else if(e.key==='g' || e.key==='G'){ ov.classList.toggle('open'); toc.classList.remove('open'); }
+    else if(e.key==='t' || e.key==='T'){ toc.classList.toggle('open'); ov.classList.remove('open'); }
+    else if(e.key==='f' || e.key==='F'){ toggleFs(); }
+  });
+
+  /* ---- wheel (throttled, PC only) ---- */
+  var wheelLock = false;
+  document.addEventListener('wheel', function(e){
+    if(isMobile()) return;
+    if(ov.classList.contains('open')) return;
+    if(wheelLock) return;
+    wheelLock = true;
+    setTimeout(function(){ wheelLock=false; }, 650);
+    if(e.deltaY > 0) next(); else prev();
+  }, {passive:true});
+
+  /* ---- touch swipe (only when horizontal-dominant, no vertical-scroll conflict) ---- */
+  var tx=0, ty=0, tid=0;
+  document.addEventListener('touchstart', function(e){
+    tx = e.touches[0].clientX;
+    ty = e.touches[0].clientY;
+    tid = e.touches[0].identifier;
+  }, {passive:true});
+  document.addEventListener('touchmove', function(e){
+    /* ignore multi-touch / non-primary */
+    if(!e.touches[0] || e.touches[0].identifier !== tid) return;
+  }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    var t = e.changedTouches[0];
+    if(!t) return;
+    var dx = t.clientX - tx, dy = t.clientY - ty;
+    if(Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.4){
+      if(dx < 0) next(); else prev();
+    }
+  }, {passive:true});
+  /* ---- buttons ---- */
+  document.getElementById('btnNext').addEventListener('click', next);
+  document.getElementById('btnPrev').addEventListener('click', prev);
+  document.getElementById('btnToc').addEventListener('click', function(){ toc.classList.toggle('open'); ov.classList.remove('open'); });
+  document.getElementById('btnOv').addEventListener('click', function(){ ov.classList.toggle('open'); toc.classList.remove('open'); });
+  function toggleFs(){
+    if(document.fullscreenElement){ document.exitFullscreen(); }
+    else if(document.documentElement.requestFullscreen){ document.documentElement.requestFullscreen(); }
+  }
+  document.getElementById('btnFs').addEventListener('click', toggleFs);
+
+  /* ---- click zones: left 1/4 prev, right 1/4 next (PC only) ---- */
+  document.getElementById('stage').addEventListener('click', function(e){
+    if(isMobile()) return;
+    if(e.target.closest('button') || e.target.closest('#toc') || e.target.closest('#ov')) return;
+    var x = e.clientX / window.innerWidth;
+    if(x < 0.22) prev(); else if(x > 0.78) next();
+  });
+
+  /* ---- initial slide from hash ---- */
+  var m = (window.location.hash||'').match(/^#\/(\d+)$/);
+  go(m ? (+m[1]-1) : 0);
+})();
+</script>
+</body>
+</html>
